@@ -1,6 +1,9 @@
 # Stock Exchange Anomaly Detection — PostgreSQL 18 Schema Design
 
-**Status:** Proposed normalized design; not deployed or SQL-validated. A
+**Status:** Superseded, not used by the application. This is a proposed
+normalized design; it is not deployed or SQL-validated. PostgreSQL write-mode
+work uses the application's actual SQLite table layout as described in
+[`POSTGRESQL_PRIMARY_DESIGN.md`](./POSTGRESQL_PRIMARY_DESIGN.md). A
 separate one-way Stage 1 SQLite copy utility is documented in
 [`POSTGRESQL_STAGE1_COPY.md`](./POSTGRESQL_STAGE1_COPY.md).
 **Database:** `anomaly_lab`  
