@@ -10,7 +10,7 @@ demo flag.
 **Terminal 1 — telemetry worker**
 
 ```powershell
-Set-Location '<home>\OneDrive\Desktop\Stock Exchange Anomaly Detection'
+Set-Location '<repo-root>'
 $env:PHASE11_14_ENABLE_SHADOW_DEMO = '1'
 python -m telemetry.worker
 ```
@@ -18,7 +18,7 @@ python -m telemetry.worker
 **Terminal 2 — API**
 
 ```powershell
-Set-Location '<home>\OneDrive\Desktop\Stock Exchange Anomaly Detection'
+Set-Location '<repo-root>'
 $env:PHASE11_14_ENABLE_SHADOW_DEMO = '1'
 python -m uvicorn telemetry.api:app --host 127.0.0.1 --port 8000
 ```
@@ -48,7 +48,7 @@ the worker to refuse it.
 **Terminal 1 — create the fixture**
 
 ```powershell
-Set-Location '<home>\OneDrive\Desktop\Stock Exchange Anomaly Detection'
+Set-Location '<repo-root>'
 $fixture = Join-Path $env:TEMP 'phase11_14_disposable_fixture_20261106.db'
 python -m telemetry.phase11_14_fixture --database $fixture
 ```
@@ -59,7 +59,7 @@ unused name and use that same path in both terminals.
 **Terminal 2 — serve the fixture without a worker**
 
 ```powershell
-Set-Location '<home>\OneDrive\Desktop\Stock Exchange Anomaly Detection'
+Set-Location '<repo-root>'
 $env:DATABASE_PATH = Join-Path $env:TEMP 'phase11_14_disposable_fixture_20261106.db'
 $env:PHASE11_14_ENABLE_SHADOW_DEMO = '1'
 $env:PHASE11_14_DISPOSABLE_FIXTURE = '1'

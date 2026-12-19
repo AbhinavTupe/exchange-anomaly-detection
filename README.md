@@ -1,9 +1,60 @@
 # Stock Exchange Infrastructure Anomaly Detection
 
+Anomaly detection for server telemetry (CPU, RAM, throughput): a streaming
+detector, a simulator for stress testing, and a leakage-free benchmark on public
+data.
+
+## Benchmark on real public data
+
+Server Machine Dataset (SMD): 28 machines, 38 metrics each, 327 labeled anomaly
+events. Same protocol for every detector: fit on the first 80% of the normal
+training period, calibrate the threshold on the remaining 20% only (budget: 0.2
+false alarms/hour), score the held-out test period once. Metrics are
+event-based; point-adjusted F1 is deliberately not reported.
+
+| Detector | Dataset | Event P | Event R | Event F1 | False alarms/h | Median delay (min) |
+|---|---|---:|---:|---:|---:|---:|
+| robust_z | SMD (28 machines) | 0.171 | 0.927 | 0.288 | 0.263 | 0.0 |
+| forecast_residual | SMD (28 machines) | 0.138 | 0.936 | 0.240 | 0.268 | 0.0 |
+| autoencoder | SMD (28 machines) | 0.105 | 0.948 | 0.190 | 0.317 | 0.0 |
+| seasonal_robust_z | SMD (28 machines) | 0.100 | 0.844 | 0.180 | 0.387 | 0.0 |
+| isolation_forest | SMD (28 machines) | 0.079 | 0.728 | 0.142 | 0.406 | 0.0 |
+
+Reproduce (about 7 minutes on CPU; downloads SMD to `data/smd` on first run):
+
+```bash
+pip install -r requirements-eval.txt   # adds PyTorch for the autoencoder
+python -m eval.run_all          # writes reports/benchmark/results.{md,json}
+```
+
+How to read it:
+
+- Five detectors: robust z-score (median/MAD), the same per time-of-day slot,
+  Isolation Forest, a LightGBM forecast-residual detector and a small dense
+  PyTorch autoencoder. All seeded.
+- The plain robust z-score wins on event F1. The learned models (forecast
+  residual, autoencoder) reach slightly higher recall but pay for it in false
+  alarms, and the seasonal variant is worse than the non-seasonal one. Why is
+  not yet investigated; SMD has no obvious daily cycle in many channels, which
+  is one hypothesis.
+- Precision is low for every detector. Test-period false alarms/hour
+  (0.26-0.41) exceed the 0.2/hour validation budget, consistent with the test
+  period drifting from the training period (not yet verified). Treat these as
+  baselines, not a solved problem.
+- Still to do: a second dataset (NAB), error analysis by anomaly type, and
+  feature ablations.
+
+## Synthetic stress test (not evidence of accuracy)
+
+The `NSE_SIM` generator and the Phase 11.x evaluations below were built together
+with the detector, so their near-perfect scores say little about real data. They
+are kept for unit tests, demos and failure-mode probing. Real-data evidence is
+the table above.
+
 > **Experimental demo only.** The generator emits synthetic data labeled
 > `NSE_SIM`; the project is not connected to NSE or another live exchange.
 
-## One-page overview
+## Simulator and demo: one-page overview
 
 **Problem.** Demonstrate collection, persistence, experimental anomaly scoring,
 and visualization for CPU, RAM, and transaction-throughput telemetry without
@@ -37,21 +88,21 @@ dependencies installed, use the existing presentation launcher:
 It creates a new timestamped SQLite database, starts the worker and API, checks
 readiness, and opens the dashboard at `http://127.0.0.1:8007/dashboard/`.
 The script and its expected readiness checks are documented in the
-[Phase 11.20 demo runbook](reports/phase11_20_demo_runbook.md). The launcher
+[Phase 11.20 demo runbook](docs/archive/reports/phase11_20_demo_runbook.md). The launcher
 was verified on 2026-12-03 with a fresh timestamped database. Its simulated
 date is fixed at 2026-11-06; if a custom `MARKET_CALENDAR_PATH` does not cover
 that date, clear the variable for the PowerShell session to use the built-in
 calendar. See [the demo script](docs/DEMO_SCRIPT.md) for the full verification
 and PostgreSQL isolation steps. For setup alternatives, use the existing
-[demo startup guide](reports/demo_startup_guide.md).
+[demo startup guide](docs/archive/reports/demo_startup_guide.md).
 
 **Results (not production evidence).**
 
 | Evaluation | Result | Source |
 |---|---|---|
-| Synthetic scenarios | Current configuration detected 21/60 events; scenario-selected configuration detected 35/60. Both had zero false-alarm episodes in this synthetic evaluation. | [Phase 11.18 scenario evaluation](reports/phase11_18_scenario_evaluation_20261201.md) |
-| NAB CPU series | Current defaults: 0.574 false-alarm episodes/hour; scenario-selected: 0.639. Both detected 8/13 labeled windows. This is a descriptive CPU-only check, not NSE data. | [Phase 11.18 real-data evaluation](reports/phase11_18_real_data_eval_20261203.md) |
-| False-alarm reduction study | Negative result: selected C5 did not meet the pre-registered false-alarm-minutes reduction criterion and regressed on synthetic misses and delay, despite fewer held-out false-alarm episodes/hour. | [Held-out study](reports/false_alarm_reduction_held_out_20261203.md) |
+| Synthetic scenarios | Current configuration detected 21/60 events; scenario-selected configuration detected 35/60. Both had zero false-alarm episodes in this synthetic evaluation. | [Phase 11.18 scenario evaluation](docs/archive/reports/phase11_18_scenario_evaluation_20261201.md) |
+| NAB CPU series | Current defaults: 0.574 false-alarm episodes/hour; scenario-selected: 0.639. Both detected 8/13 labeled windows. This is a descriptive CPU-only check, not NSE data. | [Phase 11.18 real-data evaluation](docs/archive/reports/phase11_18_real_data_eval_20261203.md) |
+| False-alarm reduction study | Negative result: selected C5 did not meet the pre-registered false-alarm-minutes reduction criterion and regressed on synthetic misses and delay, despite fewer held-out false-alarm episodes/hour. | [Held-out study](docs/archive/reports/false_alarm_reduction_held_out_20261203.md) |
 
 **PostgreSQL defaults and opt-ins.**
 
@@ -69,9 +120,9 @@ in command history or commit them.
 ## Further technical detail
 
 For the detailed detector protocol and synthetic holdout, see the
-[Phase 11.18 final evaluation](reports/phase11_18_final_evaluation.md), the
-[scenario evaluation](reports/phase11_18_scenario_evaluation_20261201.md),
-and [real-data evaluation](reports/phase11_18_real_data_eval_20261203.md).
+[Phase 11.18 final evaluation](docs/archive/reports/phase11_18_final_evaluation.md), the
+[scenario evaluation](docs/archive/reports/phase11_18_scenario_evaluation_20261201.md),
+and [real-data evaluation](docs/archive/reports/phase11_18_real_data_eval_20261203.md).
 
 ### Phase 11.18 time-aware comparison (experimental, off by default)
 

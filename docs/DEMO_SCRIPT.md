@@ -3,7 +3,7 @@
 This walkthrough uses the existing accelerated presentation launcher. The
 launcher advances its simulated market clock to close in about 5.2 wall-clock
 minutes; after close it does not produce new supported-session detector
-evaluations ([Phase 11.20 demo runbook](../reports/phase11_20_demo_runbook.md)).
+evaluations ([Phase 11.20 demo runbook](archive/reports/phase11_20_demo_runbook.md)).
 
 ## Before the demo
 
@@ -32,7 +32,7 @@ $env:TELEMETRY_WRITE_MIRROR = 'off'
 the dashboard URL `http://127.0.0.1:8007/dashboard/`, reports API health and
 baseline-ready normal detector results, and opens the dashboard. These
 readiness checks are implemented in [start_demo.ps1](../start_demo.ps1) and
-described in the [Phase 11.20 runbook](../reports/phase11_20_demo_runbook.md).
+described in the [Phase 11.20 runbook](archive/reports/phase11_20_demo_runbook.md).
 
 **VERIFIED (2026-12-03):** with the configured custom calendar cleared for this
 PowerShell session, the command printed `NSE_SIM presentation demo is ready.`,
@@ -50,7 +50,7 @@ on 2026-09-21; no services remained running after the failed attempt.
    event feed, and detector cards. Phase 11.18 is an experimental rolling
    detector; the Phase 11.10 and Isolation Forest cards use completed
    15-minute buckets, so their outputs are not same-window comparisons
-   ([Phase 11.20 runbook](../reports/phase11_20_demo_runbook.md)).
+   ([Phase 11.20 runbook](archive/reports/phase11_20_demo_runbook.md)).
 2. In **Controlled metric injection**, select CPU, direction `HIGH`, target
    `100`, and duration `30` simulated seconds; start the injection. Wait for
    the completed state and inspect the live detector and injection monitor.
@@ -64,7 +64,7 @@ fixture recorded a CPU HIGH injection at 100% for 30 seconds; Phase 11.18
 detected it after 18 seconds with score 11.2312 versus threshold 4.0. The
 15-minute comparison disagreed between Phase 11.10 (`HIGH_ANOMALY`) and
 Isolation Forest (`NORMAL`). See the
-[Phase 11.20 runbook](../reports/phase11_20_demo_runbook.md). A new run can
+[Phase 11.20 runbook](archive/reports/phase11_20_demo_runbook.md). A new run can
 produce different outputs or no alert; do not present this example as an
 accuracy claim.
 

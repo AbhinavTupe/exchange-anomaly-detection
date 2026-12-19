@@ -2,6 +2,9 @@
 
 ## Purpose and status
 
+Real-data results (SMD benchmark) are in the README; everything below describes the
+synthetic-data simulator, which is a stress test and demo.
+
 Stock Exchange Anomaly Detection is an experimental/demo telemetry and infrastructure
 anomaly-detection project. Generated NSE_SIM samples are synthetic and are not
 real exchange data. No real-world detection accuracy is claimed.
@@ -64,7 +67,7 @@ decisions, Phase 11.18 precision/recall/F1 were 0.9486/1.0000/0.9736. These
 decision units differ; do not compare the minute metrics directly with the
 bucket metrics. All results are from synthetic offline evaluation and make no
 real-world accuracy claim. Details are in
-[reports/phase11_18_final_evaluation.md](reports/phase11_18_final_evaluation.md).
+[reports/phase11_18_final_evaluation.md](docs/archive/reports/phase11_18_final_evaluation.md).
 
 ## Limitations and frozen evidence
 

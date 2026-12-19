@@ -248,7 +248,7 @@ across one common unit.
 
 ### Conversation-history search
 
-The available conversation-history search found no prior Anomaly Lab turn containing the
+The available conversation-history search found no prior turn containing the
 recalled figures or an additional Isolation Forest evaluation. Search results did
 confirm the Phase 4.1 implementation discussion, but no separate notebook or terminal
 transcript with those figures was available.

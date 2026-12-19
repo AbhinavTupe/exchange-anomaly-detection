@@ -1,7 +1,7 @@
 # Phase 11.13 — Original Evaluation Data Recovery Audit
 
 **Audit date:** 2026-11-06  
-**Workspace:** `<home>\OneDrive\Desktop\Stock Exchange Anomaly Detection`  
+**Workspace:** `<repo-root>`  
 **Decision:** **NOT RECOVERED. Do not represent any located file as the original Phase 11.8 raw dataset.**
 
 ## Executive finding
@@ -29,7 +29,7 @@ Ground truth is an external schedule, not a telemetry input label: 612 incidents
 
 - **Project tree and parent:** recursively searched the workspace, its `data`, `backups`, `evaluations`, `reports`, and telemetry areas, and the OneDrive Desktop parent for Phase 11.8 names, seeds, expected date strings, databases, archives, and data exports. The only Phase 11.8-named files are reports/decision evidence; no original raw CSV, JSONL, Parquet, SQL export, or evaluation database was found.
 - **Local OneDrive sync:** recursively screened the OneDrive tree, including Desktop, Documents, Pictures, Scans, and Attachments. The 155,510,715-byte [OneDrive project archive](<../../Stock Exchange Anomaly Detection.zip>) has 11,221 members. Outside its virtual environment it contains the same historical/demo/reference databases and reference CSVs found in the workspace; no Phase 11.8 raw dataset or original runner. Its SHA-256 is `3c17f1ea563ed9b1a122f232f5a3891f813e3da773db4e7bf8e8ae6988376cde`.
-- **Recycle Bin:** inspected accessible file metadata and ZIP contents. The deleted 4,609,118-byte [older project archive](C:/%24Recycle.Bin/S-1-5-21-3658031296-4003508057-3820288150-1001/%24RECDGG2.zip) originated as `<home>\OneDrive\Desktop\Stock Exchange Anomaly Detection.zip`; its 161 members contain earlier project data, not Phase 11.8 raw data. Two other visible ZIPs were InsightIQ archives and unrelated.
+- **Recycle Bin:** inspected accessible file metadata and ZIP contents. The deleted 4,609,118-byte [older project archive](C:/%24Recycle.Bin/S-1-5-21-3658031296-4003508057-3820288150-1001/%24RECDGG2.zip) originated as `<repo-root>.zip`; its 161 members contain earlier project data, not Phase 11.8 raw data. Two other visible ZIPs were InsightIQ archives and unrelated.
 - **Temporary evaluation locations:** checked `%LOCALAPPDATA%\Temp` and `C:\Windows\Temp`, including names matching Anomaly Lab, Phase 11.8, and both seeds. Six Anomaly Lab-named temp folders contained 60 SQLite files, all fixture/demo-scale: 50 have 2,700 telemetry rows, five have 2,500, four have 2,100, and one has 2,729. A further 29 Phase 11-named temporary databases include older Phase 11.3–11.6 evaluation/demo artifacts. The largest relevant files are still wrong-period data: Phase 11.4 has 1,342,039 samples (2026-10-11–2026-10-27), Phase 11.5a has 1,428,439 (2026-10-11–2026-10-28), Phase 11.5b has 1,350,139 (2026-10-11–2026-11-04), and Phase 11.5c has 1,376,239 (2026-10-11–2026-11-05). These do not match Phase 11.8 seeds, dates, or partition sizes. No `anomaly-lab-phase11_8-*` directory or original evaluation DB remains. All 89 temporary Anomaly Lab/Phase 11 files are listed individually in the candidate CSV.
 - **Git:** neither the workspace nor its parent is a Git repository; `git rev-parse` failed at both locations. There is no project Git history, branch, tag, or tracked/untracked inventory to recover. The OneDrive cloud version-history service was not available through the local filesystem/tools used for this audit. Some unrelated sibling-project `.pytest_cache`/`.pytest_tmp` locations denied access; no relevant Anomaly Lab path was among them.
 
