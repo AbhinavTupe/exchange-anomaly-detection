@@ -45,6 +45,22 @@ class RunResult:
     alarms: np.ndarray
 
 
+def score_split(det: Detector, train: np.ndarray, test: np.ndarray, val_frac: float = 0.2):
+    """Fit on the early train period; return (validation scores, test scores)."""
+    cut = int(len(train) * (1 - val_frac))
+    det.fit(train[:cut], offset=0)
+    val_scores = det.score(train[cut:], offset=cut)
+    test_scores = det.score(test, offset=len(train))  # test follows train in time
+    return val_scores, test_scores
+
+
+def evaluate_scores(val_scores, test_scores, labels, step_seconds, fa_budget_per_hour) -> RunResult:
+    """Threshold from validation scores only; apply once to the test scores."""
+    thr = calibrate_threshold(val_scores, step_seconds, fa_budget_per_hour)
+    alarms = test_scores > thr
+    return RunResult(event_counts(alarms, labels, step_seconds, MERGE_GAP), thr, test_scores, alarms)
+
+
 def run_detector(
     det: Detector,
     train: np.ndarray,
@@ -54,11 +70,5 @@ def run_detector(
     fa_budget_per_hour: float = 0.2,
     val_frac: float = 0.2,
 ) -> RunResult:
-    cut = int(len(train) * (1 - val_frac))
-    fit, val = train[:cut], train[cut:]
-    det.fit(fit, offset=0)
-    thr = calibrate_threshold(det.score(val, offset=cut), step_seconds, fa_budget_per_hour)
-    scores = det.score(test, offset=len(train))  # test follows train in time
-    alarms = scores > thr
-    counts = event_counts(alarms, labels, step_seconds, MERGE_GAP)
-    return RunResult(counts, thr, scores, alarms)
+    val, tst = score_split(det, train, test, val_frac)
+    return evaluate_scores(val, tst, labels, step_seconds, fa_budget_per_hour)

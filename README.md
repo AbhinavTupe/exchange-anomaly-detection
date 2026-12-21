@@ -6,43 +6,59 @@ data.
 
 ## Benchmark on real public data
 
-Server Machine Dataset (SMD): 28 machines, 38 metrics each, 327 labeled anomaly
-events. Same protocol for every detector: fit on the first 80% of the normal
-training period, calibrate the threshold on the remaining 20% only (budget: 0.2
-false alarms/hour), score the held-out test period once. Metrics are
-event-based; point-adjusted F1 is deliberately not reported.
+Two public datasets, five detectors, one protocol:
 
-| Detector | Dataset | Event P | Event R | Event F1 | False alarms/h | Median delay (min) |
-|---|---|---:|---:|---:|---:|---:|
-| robust_z | SMD (28 machines) | 0.171 | 0.927 | 0.288 | 0.263 | 0.0 |
-| forecast_residual | SMD (28 machines) | 0.138 | 0.936 | 0.240 | 0.268 | 0.0 |
-| autoencoder | SMD (28 machines) | 0.105 | 0.948 | 0.190 | 0.317 | 0.0 |
-| seasonal_robust_z | SMD (28 machines) | 0.100 | 0.844 | 0.180 | 0.387 | 0.0 |
-| isolation_forest | SMD (28 machines) | 0.079 | 0.728 | 0.142 | 0.406 | 0.0 |
+- **SMD** (Server Machine Dataset): 28 machines, 38 metrics each, 327 labeled anomaly events.
+- **NAB** (AWS CloudWatch series, server metrics): 17 univariate series, 21 labeled anomaly windows. NAB has no
+  separate normal period, so the first 40% of each series is the training period (labeled windows inside it are
+  interpolated away; labels are never used for scoring or thresholds) and the remaining 60% is the held-out test.
 
-Reproduce (about 7 minutes on CPU; downloads SMD to `data/smd` on first run):
+Protocol for every detector: fit on the first 80% of the training period, calibrate the alarm threshold on the
+remaining 20% only (budget: 0.2 false alarms/hour), score the held-out test period once. Metrics are event-based
+(an event is detected if any alarm overlaps it); point-adjusted F1 is deliberately not reported.
+
+| Detector | Dataset | Events | Event P | Event R | Event F1 | False alarms/h | Median delay (min) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| robust_z | SMD (28 machines) | 327 | 0.171 | 0.927 | 0.288 | 0.263 | 0.0 |
+| forecast_residual | SMD (28 machines) | 327 | 0.138 | 0.936 | 0.240 | 0.268 | 0.0 |
+| autoencoder | SMD (28 machines) | 327 | 0.105 | 0.948 | 0.190 | 0.317 | 0.0 |
+| seasonal_robust_z | SMD (28 machines) | 327 | 0.100 | 0.844 | 0.180 | 0.387 | 0.0 |
+| isolation_forest | SMD (28 machines) | 327 | 0.079 | 0.728 | 0.142 | 0.406 | 0.0 |
+| robust_z | NAB AWS CloudWatch (17 series) | 21 | 0.200 | 0.905 | 0.328 | 0.084 | 35.0 |
+| seasonal_robust_z | NAB AWS CloudWatch (17 series) | 21 | 0.157 | 0.905 | 0.267 | 0.124 | 55.0 |
+| autoencoder | NAB AWS CloudWatch (17 series) | 21 | 0.145 | 0.905 | 0.250 | 0.073 | 0.0 |
+| isolation_forest | NAB AWS CloudWatch (17 series) | 21 | 0.128 | 0.905 | 0.225 | 0.148 | 5.0 |
+| forecast_residual | NAB AWS CloudWatch (17 series) | 21 | 0.113 | 0.905 | 0.202 | 0.125 | 20.0 |
+
+Reproduce (about 15 minutes on CPU; downloads SMD and NAB into `data/` on first run):
 
 ```bash
-pip install -r requirements-eval.txt   # adds PyTorch for the autoencoder
-python -m eval.run_all          # writes reports/benchmark/results.{md,json}
+pip install -r requirements-eval.txt   # adds PyTorch and matplotlib
+python -m eval.run_all   # writes reports/benchmark/{results.md,analysis.md,operating_curves.png,results.json}
 ```
 
-How to read it:
+What the numbers say (details and all tables in [reports/benchmark/analysis.md](reports/benchmark/analysis.md)):
 
-- Five detectors: robust z-score (median/MAD), the same per time-of-day slot,
-  Isolation Forest, a LightGBM forecast-residual detector and a small dense
-  PyTorch autoencoder. All seeded.
-- The plain robust z-score wins on event F1. The learned models (forecast
-  residual, autoencoder) reach slightly higher recall but pay for it in false
-  alarms, and the seasonal variant is worse than the non-seasonal one. Why is
-  not yet investigated; SMD has no obvious daily cycle in many channels, which
-  is one hypothesis.
-- Precision is low for every detector. Test-period false alarms/hour
-  (0.26-0.41) exceed the 0.2/hour validation budget, consistent with the test
-  period drifting from the training period (not yet verified). Treat these as
-  baselines, not a solved problem.
-- Still to do: a second dataset (NAB), error analysis by anomaly type, and
-  feature ablations.
+- **The simplest detector wins on F1.** The robust z-score (per-channel median/MAD) has the best event F1 on both
+  datasets (SMD 0.288, NAB 0.328). Neither the forecast-residual model nor the autoencoder beat it.
+- **The autoencoder is the fastest.** On SMD its detection delay has a 90th percentile of 6.1 min (robust z-score:
+  13.4 min) and it has the highest recall (0.948), but it pays in precision.
+- **Isolation Forest misses short and narrow events.** Recall is 57% on events of 10 minutes or less (robust
+  z-score, forecast-residual and autoencoder 91-94%; seasonal 79%) and 61% on events touching 3 or fewer channels (others 91-93%). The cause has not been tested.
+- **The seasonal baseline did not help**, on SMD or on NAB. Why is not investigated.
+- **NAB differences are about precision, not recall.** All five detectors catch 19 of 21 windows, so only false alarms
+  separate them. With 21 events, treat NAB as a sanity check, not a ranking.
+- **Isolation Forest feature ablation** (SMD): rolling mean and lag features each lift event F1 from 0.145 to about
+  0.176; time-of-day adds nothing (0.144). The best variant (all features except first difference, 0.199) was found
+  by looking at test results, so it is not the headline configuration, and it is still well below the robust z-score.
+  Single seed, pooled over 327 events: do not read differences of about 0.02 as real.
+- **The threshold does not transfer perfectly.** Test false alarms/hour exceed the 0.2/hour validation budget for
+  every detector, consistent with the test period drifting from training (not verified). F1 is highest (or tied) at the
+  tightest budget (0.05/hour) for every detector. At loose budgets the alarm is on for much of the time and the
+  numbers become meaningless (the autoencoder at 2/hour alarms 100% of the time); the analysis tables show a
+  "time in alarm" column for exactly this reason.
+
+![Operating curves](reports/benchmark/operating_curves.png)
 
 ## Synthetic stress test (not evidence of accuracy)
 

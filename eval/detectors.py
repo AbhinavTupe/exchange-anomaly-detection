@@ -86,25 +86,42 @@ class SeasonalRobustZ(Detector):
 
 
 class IForest(Detector):
-    """Isolation Forest on raw values plus short rolling mean and first difference."""
+    """Isolation Forest on raw values plus optional engineered features.
+
+    Default (rolling mean + first difference) is the benchmark configuration.
+    ``lags`` adds x[t-1], x[t-5]; ``tod`` adds time-of-day sin/cos.
+    """
 
     name = "isolation_forest"
 
-    def __init__(self, window: int = 10, n_estimators: int = 100, seed: int = 0):
+    def __init__(self, window: int = 10, n_estimators: int = 100, seed: int = 0,
+                 roll: bool = True, diff: bool = True, lags: bool = False, tod: bool = False,
+                 period: int = 1440):
         self.window, self.n, self.seed = window, n_estimators, seed
+        self.roll, self.diff, self.lags, self.tod, self.period = roll, diff, lags, tod, period
 
-    def _features(self, x):
-        d = np.diff(x, axis=0, prepend=x[:1])
-        return np.hstack([x, _rolling_mean(x, self.window), d])
+    def _features(self, x, offset=0):
+        parts = [x]
+        if self.roll:
+            parts.append(_rolling_mean(x, self.window))
+        if self.diff:
+            parts.append(np.diff(x, axis=0, prepend=x[:1]))
+        if self.lags:
+            for l in (1, 5):
+                parts.append(np.concatenate([np.repeat(x[:1], l, axis=0), x[:-l]]))
+        if self.tod:
+            ang = 2 * np.pi * ((np.arange(len(x)) + offset) % self.period) / self.period
+            parts.append(np.column_stack([np.sin(ang), np.cos(ang)]).astype(np.float32))
+        return np.hstack(parts)
 
     def fit(self, normal, offset=0):
         self.model = IsolationForest(
             n_estimators=self.n, random_state=self.seed, n_jobs=-1
-        ).fit(self._features(normal))
+        ).fit(self._features(normal, offset))
         return self
 
     def score(self, x, offset):
-        return -self.model.score_samples(self._features(x))
+        return -self.model.score_samples(self._features(x, offset))
 
 
 class ForecastResidual(Detector):
@@ -206,3 +223,13 @@ class Autoencoder(Detector):
 
 
 REGISTRY = {c.name: c for c in (RobustZ, SeasonalRobustZ, IForest, ForecastResidual, Autoencoder)}
+
+
+def make(name: str, period: int, **kwargs) -> Detector:
+    """Instantiate a registered detector, passing the dataset's daily period if it takes one."""
+    import inspect
+
+    cls = REGISTRY[name]
+    if "period" in inspect.signature(cls.__init__).parameters:
+        kwargs.setdefault("period", period)
+    return cls(**kwargs)

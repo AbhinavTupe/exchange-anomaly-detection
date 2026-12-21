@@ -1,35 +1,633 @@
 {
-  "dataset": "SMD",
   "protocol": {
     "fa_budget_per_hour_on_validation": 0.2,
     "val_frac": 0.2,
     "merge_gap_steps": 5,
-    "seed": 0
+    "seed": 0,
+    "nab_train_frac": 0.4
   },
-  "pooled": {
+  "headline": {
+    "SMD (28 machines)": {
+      "robust_z": {
+        "events": 327,
+        "detected": 303,
+        "alarms": 3747,
+        "event_precision": 0.17080330931411797,
+        "event_recall": 0.926605504587156,
+        "event_f1": 0.2884381546919169,
+        "false_alarms_per_hour": 0.2631489794189888,
+        "alarm_time_fraction": 0.1314799130459332,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 7.396039603960396
+      },
+      "seasonal_robust_z": {
+        "events": 327,
+        "detected": 276,
+        "alarms": 5078,
+        "event_precision": 0.10043324143363529,
+        "event_recall": 0.8440366972477065,
+        "event_f1": 0.17950670089485546,
+        "false_alarms_per_hour": 0.38688913356483445,
+        "alarm_time_fraction": 0.1698159284040541,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 6.192028985507246
+      },
+      "isolation_forest": {
+        "events": 327,
+        "detected": 238,
+        "alarms": 5210,
+        "event_precision": 0.07888675623800384,
+        "event_recall": 0.72782874617737,
+        "event_f1": 0.14234522259903945,
+        "false_alarms_per_hour": 0.40645379859405445,
+        "alarm_time_fraction": 0.12757403800005646,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 12.126050420168067
+      },
+      "forecast_residual": {
+        "events": 327,
+        "detected": 306,
+        "alarms": 3664,
+        "event_precision": 0.13782751091703058,
+        "event_recall": 0.9357798165137615,
+        "event_f1": 0.2402669944236228,
+        "false_alarms_per_hour": 0.26755314643855344,
+        "alarm_time_fraction": 0.2667259535303916,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 6.0816993464052285
+      },
+      "autoencoder": {
+        "events": 327,
+        "detected": 310,
+        "alarms": 4190,
+        "event_precision": 0.1054892601431981,
+        "event_recall": 0.9480122324159022,
+        "event_f1": 0.189852809342166,
+        "false_alarms_per_hour": 0.317438807487084,
+        "alarm_time_fraction": 0.2867042150136924,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 2.9161290322580644
+      }
+    },
+    "NAB AWS CloudWatch (17 series)": {
+      "robust_z": {
+        "events": 21,
+        "detected": 19,
+        "alarms": 355,
+        "event_precision": 0.2,
+        "event_recall": 0.9047619047619048,
+        "event_f1": 0.32758620689655177,
+        "false_alarms_per_hour": 0.08382732751199116,
+        "alarm_time_fraction": 0.3503628090025827,
+        "median_delay_min": 35.0,
+        "mean_delay_min": 155.26315789473685
+      },
+      "seasonal_robust_z": {
+        "events": 21,
+        "detected": 19,
+        "alarms": 498,
+        "event_precision": 0.1566265060240964,
+        "event_recall": 0.9047619047619048,
+        "event_f1": 0.267027027027027,
+        "false_alarms_per_hour": 0.12396999139097284,
+        "alarm_time_fraction": 0.3283482966424794,
+        "median_delay_min": 55.0,
+        "mean_delay_min": 165.26315789473685
+      },
+      "isolation_forest": {
+        "events": 21,
+        "detected": 19,
+        "alarms": 576,
+        "event_precision": 0.1284722222222222,
+        "event_recall": 0.9047619047619048,
+        "event_f1": 0.22499599935989756,
+        "false_alarms_per_hour": 0.14817365637682944,
+        "alarm_time_fraction": 0.40607551346697823,
+        "median_delay_min": 5.0,
+        "mean_delay_min": 108.42105263157895
+      },
+      "forecast_residual": {
+        "events": 21,
+        "detected": 19,
+        "alarms": 476,
+        "event_precision": 0.1134453781512605,
+        "event_recall": 0.9047619047619048,
+        "event_f1": 0.20161131853016312,
+        "false_alarms_per_hour": 0.12456032468331081,
+        "alarm_time_fraction": 0.444447177468946,
+        "median_delay_min": 20.0,
+        "mean_delay_min": 146.57894736842104
+      },
+      "autoencoder": {
+        "events": 21,
+        "detected": 19,
+        "alarms": 289,
+        "event_precision": 0.1453287197231834,
+        "event_recall": 0.9047619047619048,
+        "event_f1": 0.25043150792405466,
+        "false_alarms_per_hour": 0.07290616160373879,
+        "alarm_time_fraction": 0.69430574345099,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 37.63157894736842
+      }
+    }
+  },
+  "smd_operating_curves": {
+    "robust_z": [
+      {
+        "budget": 0.05,
+        "events": 327,
+        "detected": 207,
+        "alarms": 1109,
+        "event_precision": 0.2768259693417493,
+        "event_recall": 0.6330275229357798,
+        "event_f1": 0.38520148385219666,
+        "false_alarms_per_hour": 0.06792580672482426,
+        "alarm_time_fraction": 0.0974252562039468,
+        "median_delay_min": 2.0,
+        "mean_delay_min": 20.594202898550726
+      },
+      {
+        "budget": 0.1,
+        "events": 327,
+        "detected": 270,
+        "alarms": 2309,
+        "event_precision": 0.19705500216543959,
+        "event_recall": 0.8256880733944955,
+        "event_f1": 0.31817563761387696,
+        "false_alarms_per_hour": 0.15702549335140173,
+        "alarm_time_fraction": 0.11680217949803788,
+        "median_delay_min": 1.0,
+        "mean_delay_min": 13.792592592592593
+      },
+      {
+        "budget": 0.2,
+        "events": 327,
+        "detected": 303,
+        "alarms": 3747,
+        "event_precision": 0.17080330931411797,
+        "event_recall": 0.926605504587156,
+        "event_f1": 0.2884381546919169,
+        "false_alarms_per_hour": 0.2631489794189888,
+        "alarm_time_fraction": 0.1314799130459332,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 7.396039603960396
+      },
+      {
+        "budget": 0.5,
+        "events": 327,
+        "detected": 313,
+        "alarms": 7017,
+        "event_precision": 0.07994869602394186,
+        "event_recall": 0.9571865443425076,
+        "event_f1": 0.1475715279808788,
+        "false_alarms_per_hour": 0.5467942745828747,
+        "alarm_time_fraction": 0.2701504757065018,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 2.6677316293929714
+      },
+      {
+        "budget": 1.0,
+        "events": 327,
+        "detected": 322,
+        "alarms": 7577,
+        "event_precision": 0.057542563019664775,
+        "event_recall": 0.9847094801223242,
+        "event_f1": 0.10873129525404221,
+        "false_alarms_per_hour": 0.6048107055136784,
+        "alarm_time_fraction": 0.4694277406058553,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 1.437888198757764
+      },
+      {
+        "budget": 2.0,
+        "events": 327,
+        "detected": 327,
+        "alarms": 4415,
+        "event_precision": 0.05821064552661381,
+        "event_recall": 1.0,
+        "event_f1": 0.11001712328767123,
+        "false_alarms_per_hour": 0.3521639705259592,
+        "alarm_time_fraction": 0.8464329070325514,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 0.25688073394495414
+      }
+    ],
+    "seasonal_robust_z": [
+      {
+        "budget": 0.05,
+        "events": 327,
+        "detected": 195,
+        "alarms": 2243,
+        "event_precision": 0.1818992420864913,
+        "event_recall": 0.5963302752293578,
+        "event_f1": 0.27876615492965146,
+        "false_alarms_per_hour": 0.1554162784788685,
+        "alarm_time_fraction": 0.11672595353039157,
+        "median_delay_min": 1.0,
+        "mean_delay_min": 16.148717948717948
+      },
+      {
+        "budget": 0.1,
+        "events": 327,
+        "detected": 243,
+        "alarms": 3398,
+        "event_precision": 0.14008240141259565,
+        "event_recall": 0.7431192660550459,
+        "event_f1": 0.23572856610072085,
+        "false_alarms_per_hour": 0.2474803082916914,
+        "alarm_time_fraction": 0.13703876231614015,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 12.901234567901234
+      },
+      {
+        "budget": 0.2,
+        "events": 327,
+        "detected": 276,
+        "alarms": 5078,
+        "event_precision": 0.10043324143363529,
+        "event_recall": 0.8440366972477065,
+        "event_f1": 0.17950670089485546,
+        "false_alarms_per_hour": 0.38688913356483445,
+        "alarm_time_fraction": 0.1698159284040541,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 6.192028985507246
+      },
+      {
+        "budget": 0.5,
+        "events": 327,
+        "detected": 293,
+        "alarms": 8916,
+        "event_precision": 0.059668012561686856,
+        "event_recall": 0.8960244648318043,
+        "event_f1": 0.11188536121782174,
+        "false_alarms_per_hour": 0.7100872363851953,
+        "alarm_time_fraction": 0.257584483780808,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 2.627986348122867
+      },
+      {
+        "budget": 1.0,
+        "events": 327,
+        "detected": 317,
+        "alarms": 9554,
+        "event_precision": 0.05421812853255181,
+        "event_recall": 0.9694189602446484,
+        "event_f1": 0.10269280463689227,
+        "false_alarms_per_hour": 0.7653087151689677,
+        "alarm_time_fraction": 0.41840998277857766,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 1.6182965299684542
+      },
+      {
+        "budget": 2.0,
+        "events": 327,
+        "detected": 324,
+        "alarms": 4989,
+        "event_precision": 0.04670274604129084,
+        "event_recall": 0.9908256880733946,
+        "event_f1": 0.0892009875772985,
+        "false_alarms_per_hour": 0.4028118912509529,
+        "alarm_time_fraction": 0.8191186019592896,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 0.31790123456790126
+      }
+    ],
+    "isolation_forest": [
+      {
+        "budget": 0.05,
+        "events": 327,
+        "detected": 174,
+        "alarms": 3033,
+        "event_precision": 0.10979228486646884,
+        "event_recall": 0.5321100917431193,
+        "event_f1": 0.18202637940540312,
+        "false_alarms_per_hour": 0.22867790293893456,
+        "alarm_time_fraction": 0.05056887157336044,
+        "median_delay_min": 3.0,
+        "mean_delay_min": 28.798850574712645
+      },
+      {
+        "budget": 0.1,
+        "events": 327,
+        "detected": 205,
+        "alarms": 3905,
+        "event_precision": 0.10473751600512164,
+        "event_recall": 0.6269113149847095,
+        "event_f1": 0.17948811261864905,
+        "false_alarms_per_hour": 0.29609553654611676,
+        "alarm_time_fraction": 0.0897843087434008,
+        "median_delay_min": 1.0,
+        "mean_delay_min": 17.170731707317074
+      },
+      {
+        "budget": 0.2,
+        "events": 327,
+        "detected": 238,
+        "alarms": 5210,
+        "event_precision": 0.07888675623800384,
+        "event_recall": 0.72782874617737,
+        "event_f1": 0.14234522259903945,
+        "false_alarms_per_hour": 0.40645379859405445,
+        "alarm_time_fraction": 0.12757403800005646,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 12.126050420168067
+      },
+      {
+        "budget": 0.5,
+        "events": 327,
+        "detected": 290,
+        "alarms": 8878,
+        "event_precision": 0.07129984230682586,
+        "event_recall": 0.8868501529051988,
+        "event_f1": 0.13198826147868986,
+        "false_alarms_per_hour": 0.6983145591598205,
+        "alarm_time_fraction": 0.194782755992208,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 3.6413793103448278
+      },
+      {
+        "budget": 1.0,
+        "events": 327,
+        "detected": 309,
+        "alarms": 12359,
+        "event_precision": 0.04531110931305122,
+        "event_recall": 0.944954128440367,
+        "event_f1": 0.08647565960553726,
+        "false_alarms_per_hour": 0.9993224358431441,
+        "alarm_time_fraction": 0.3201928234663053,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 2.2103559870550162
+      },
+      {
+        "budget": 2.0,
+        "events": 327,
+        "detected": 327,
+        "alarms": 1348,
+        "event_precision": 0.02967359050445104,
+        "event_recall": 1.0,
+        "event_f1": 0.05763688760806917,
+        "false_alarms_per_hour": 0.11078173964597275,
+        "alarm_time_fraction": 0.966799356314051,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 0.07951070336391437
+      }
+    ],
+    "forecast_residual": [
+      {
+        "budget": 0.05,
+        "events": 327,
+        "detected": 197,
+        "alarms": 2125,
+        "event_precision": 0.17882352941176471,
+        "event_recall": 0.6024464831804281,
+        "event_f1": 0.2757858478314929,
+        "false_alarms_per_hour": 0.14779368171423735,
+        "alarm_time_fraction": 0.11473984359560713,
+        "median_delay_min": 1.0,
+        "mean_delay_min": 15.299492385786802
+      },
+      {
+        "budget": 0.1,
+        "events": 327,
+        "detected": 273,
+        "alarms": 2858,
+        "event_precision": 0.16515045486354094,
+        "event_recall": 0.8348623853211009,
+        "event_f1": 0.2757522646584876,
+        "false_alarms_per_hour": 0.20208350978233255,
+        "alarm_time_fraction": 0.2289856299935067,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 7.86080586080586
+      },
+      {
+        "budget": 0.2,
+        "events": 327,
+        "detected": 306,
+        "alarms": 3664,
+        "event_precision": 0.13782751091703058,
+        "event_recall": 0.9357798165137615,
+        "event_f1": 0.2402669944236228,
+        "false_alarms_per_hour": 0.26755314643855344,
+        "alarm_time_fraction": 0.2667259535303916,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 6.0816993464052285
+      },
+      {
+        "budget": 0.5,
+        "events": 327,
+        "detected": 320,
+        "alarms": 6619,
+        "event_precision": 0.07100770509140354,
+        "event_recall": 0.9785932721712538,
+        "event_f1": 0.13240777015278837,
+        "false_alarms_per_hour": 0.5207927500635218,
+        "alarm_time_fraction": 0.38571186584229694,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 2.115625
+      },
+      {
+        "budget": 1.0,
+        "events": 327,
+        "detected": 324,
+        "alarms": 8202,
+        "event_precision": 0.049500121921482565,
+        "event_recall": 0.9908256880733946,
+        "event_f1": 0.0942896771210769,
+        "false_alarms_per_hour": 0.6602862708562718,
+        "alarm_time_fraction": 0.5098303266423873,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 1.2932098765432098
+      },
+      {
+        "budget": 2.0,
+        "events": 327,
+        "detected": 326,
+        "alarms": 4064,
+        "event_precision": 0.05265748031496063,
+        "event_recall": 0.9969418960244648,
+        "event_f1": 0.10003140140603739,
+        "false_alarms_per_hour": 0.3260777504869993,
+        "alarm_time_fraction": 0.8574517941334237,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 0.3128834355828221
+      }
+    ],
+    "autoencoder": [
+      {
+        "budget": 0.05,
+        "events": 327,
+        "detected": 252,
+        "alarms": 1877,
+        "event_precision": 0.17847629195524772,
+        "event_recall": 0.7706422018348624,
+        "event_f1": 0.2898296967293738,
+        "false_alarms_per_hour": 0.13060049123401374,
+        "alarm_time_fraction": 0.15124078936224275,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 6.329365079365079
+      },
+      {
+        "budget": 0.1,
+        "events": 327,
+        "detected": 281,
+        "alarms": 2877,
+        "event_precision": 0.14633298574904413,
+        "event_recall": 0.8593272171253823,
+        "event_f1": 0.2500803294352418,
+        "false_alarms_per_hour": 0.20801219615482344,
+        "alarm_time_fraction": 0.20040795008610712,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 3.6725978647686834
+      },
+      {
+        "budget": 0.2,
+        "events": 327,
+        "detected": 310,
+        "alarms": 4190,
+        "event_precision": 0.1054892601431981,
+        "event_recall": 0.9480122324159022,
+        "event_f1": 0.189852809342166,
+        "false_alarms_per_hour": 0.317438807487084,
+        "alarm_time_fraction": 0.2867042150136924,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 2.9161290322580644
+      },
+      {
+        "budget": 0.5,
+        "events": 327,
+        "detected": 325,
+        "alarms": 5859,
+        "event_precision": 0.07236729817374979,
+        "event_recall": 0.9938837920489296,
+        "event_f1": 0.1349113457210928,
+        "false_alarms_per_hour": 0.46032014906411456,
+        "alarm_time_fraction": 0.4700770729228424,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 1.4307692307692308
+      },
+      {
+        "budget": 1.0,
+        "events": 327,
+        "detected": 326,
+        "alarms": 6168,
+        "event_precision": 0.04669260700389105,
+        "event_recall": 0.9969418960244648,
+        "event_f1": 0.08920712379996808,
+        "false_alarms_per_hour": 0.4980096552892353,
+        "alarm_time_fraction": 0.6642584907258406,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 0.7484662576687117
+      },
+      {
+        "budget": 2.0,
+        "events": 327,
+        "detected": 327,
+        "alarms": 30,
+        "event_precision": 0.9666666666666667,
+        "event_recall": 1.0,
+        "event_f1": 0.983050847457627,
+        "false_alarms_per_hour": 8.46955196070128e-05,
+        "alarm_time_fraction": 0.9998531944326812,
+        "median_delay_min": 0.0,
+        "mean_delay_min": 0.0
+      }
+    ]
+  },
+  "smd_delay_stats": {
     "robust_z": {
-      "events": 327,
-      "detected": 303,
-      "alarms": 3747,
-      "event_precision": 0.17080330931411797,
-      "event_recall": 0.926605504587156,
-      "event_f1": 0.2884381546919169,
-      "false_alarms_per_hour": 0.2631489794189888,
-      "median_delay_min": 0.0,
-      "mean_delay_min": 7.396039603960396
+      "p50": 0.0,
+      "p90": 13.400000000000034,
+      "mean": 7.396039603960396,
+      "immediate": 0.5808580858085809
     },
     "seasonal_robust_z": {
-      "events": 327,
-      "detected": 276,
-      "alarms": 5078,
-      "event_precision": 0.10043324143363529,
-      "event_recall": 0.8440366972477065,
-      "event_f1": 0.17950670089485546,
-      "false_alarms_per_hour": 0.38688913356483445,
-      "median_delay_min": 0.0,
-      "mean_delay_min": 6.192028985507246
+      "p50": 0.0,
+      "p90": 12.5,
+      "mean": 6.192028985507246,
+      "immediate": 0.6086956521739131
     },
     "isolation_forest": {
+      "p50": 0.0,
+      "p90": 25.200000000000045,
+      "mean": 12.126050420168067,
+      "immediate": 0.5252100840336135
+    },
+    "forecast_residual": {
+      "p50": 0.0,
+      "p90": 7.5,
+      "mean": 6.0816993464052285,
+      "immediate": 0.6535947712418301
+    },
+    "autoencoder": {
+      "p50": 0.0,
+      "p90": 6.100000000000023,
+      "mean": 2.9161290322580644,
+      "immediate": 0.667741935483871
+    }
+  },
+  "ablation_isolation_forest": {
+    "raw only": {
+      "events": 327,
+      "detected": 239,
+      "alarms": 5883,
+      "event_precision": 0.08074111847696754,
+      "event_recall": 0.7308868501529052,
+      "event_f1": 0.14541791077277402,
+      "false_alarms_per_hour": 0.4580333700347252,
+      "alarm_time_fraction": 0.11266762654922222,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 8.200836820083682
+    },
+    "+ rolling mean": {
+      "events": 327,
+      "detected": 262,
+      "alarms": 4721,
+      "event_precision": 0.10019063757678458,
+      "event_recall": 0.8012232415902141,
+      "event_f1": 0.17810923322024788,
+      "false_alarms_per_hour": 0.3597865672905904,
+      "alarm_time_fraction": 0.1935927839417295,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 6.297709923664122
+    },
+    "+ first difference": {
+      "events": 327,
+      "detected": 221,
+      "alarms": 5239,
+      "event_precision": 0.09925558312655088,
+      "event_recall": 0.6758409785932722,
+      "event_f1": 0.17309066700606013,
+      "false_alarms_per_hour": 0.3996781570254934,
+      "alarm_time_fraction": 0.06580841873464893,
+      "median_delay_min": 1.0,
+      "mean_delay_min": 19.285067873303166
+    },
+    "+ lags (t-1, t-5)": {
+      "events": 327,
+      "detected": 235,
+      "alarms": 4218,
+      "event_precision": 0.10052157420578474,
+      "event_recall": 0.7186544342507645,
+      "event_f1": 0.17637302434422122,
+      "false_alarms_per_hour": 0.32133480138900655,
+      "alarm_time_fraction": 0.21205076084808447,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 8.62127659574468
+    },
+    "+ time of day": {
+      "events": 327,
+      "detected": 243,
+      "alarms": 6099,
+      "event_precision": 0.07984915559927858,
+      "event_recall": 0.7431192660550459,
+      "event_f1": 0.14420345749055935,
+      "false_alarms_per_hour": 0.4753112560345558,
+      "alarm_time_fraction": 0.118160130995737,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 8.238683127572017
+    },
+    "benchmark default (rolling + diff)": {
       "events": 327,
       "detected": 238,
       "alarms": 5210,
@@ -37,1628 +635,69 @@
       "event_recall": 0.72782874617737,
       "event_f1": 0.14234522259903945,
       "false_alarms_per_hour": 0.40645379859405445,
+      "alarm_time_fraction": 0.12757403800005646,
       "median_delay_min": 0.0,
       "mean_delay_min": 12.126050420168067
     },
-    "forecast_residual": {
+    "all features": {
       "events": 327,
-      "detected": 306,
-      "alarms": 3664,
-      "event_precision": 0.13782751091703058,
-      "event_recall": 0.9357798165137615,
-      "event_f1": 0.2402669944236228,
-      "false_alarms_per_hour": 0.26755314643855344,
-      "median_delay_min": 0.0,
-      "mean_delay_min": 6.0816993464052285
+      "detected": 243,
+      "alarms": 4373,
+      "event_precision": 0.09901669334552939,
+      "event_recall": 0.7431192660550459,
+      "event_f1": 0.17474900974066415,
+      "false_alarms_per_hour": 0.33370034725163045,
+      "alarm_time_fraction": 0.19194969086135344,
+      "median_delay_min": 1.0,
+      "mean_delay_min": 8.51440329218107
     },
-    "autoencoder": {
+    "all - rolling mean": {
       "events": 327,
-      "detected": 310,
-      "alarms": 4190,
-      "event_precision": 0.1054892601431981,
-      "event_recall": 0.9480122324159022,
-      "event_f1": 0.189852809342166,
-      "false_alarms_per_hour": 0.317438807487084,
+      "detected": 237,
+      "alarms": 4245,
+      "event_precision": 0.10341578327444052,
+      "event_recall": 0.7247706422018348,
+      "event_f1": 0.181004472790092,
+      "false_alarms_per_hour": 0.32235114762429073,
+      "alarm_time_fraction": 0.15905112786200276,
+      "median_delay_min": 1.0,
+      "mean_delay_min": 10.531645569620252
+    },
+    "all - first difference": {
+      "events": 327,
+      "detected": 257,
+      "alarms": 3987,
+      "event_precision": 0.11412089290193128,
+      "event_recall": 0.7859327217125383,
+      "event_f1": 0.1993022249037875,
+      "false_alarms_per_hour": 0.2991445752519692,
+      "alarm_time_fraction": 0.22818102255724004,
       "median_delay_min": 0.0,
-      "mean_delay_min": 2.9161290322580644
-    }
-  },
-  "per_machine": {
-    "machine-1-1": {
-      "robust_z": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 56,
-        "event_precision": 0.16071428571428573,
-        "event_recall": 1.0,
-        "event_f1": 0.27692307692307694,
-        "false_alarms_per_hour": 0.09902033077004109,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "seasonal_robust_z": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 82,
-        "event_precision": 0.06097560975609756,
-        "event_recall": 1.0,
-        "event_f1": 0.11494252873563218,
-        "false_alarms_per_hour": 0.16222479721900349,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "isolation_forest": {
-        "events": 8,
-        "detected": 5,
-        "alarms": 81,
-        "event_precision": 0.1111111111111111,
-        "event_recall": 0.625,
-        "event_f1": 0.18867924528301885,
-        "false_alarms_per_hour": 0.15169071947750976,
-        "median_delay_min": 245.0,
-        "mean_delay_min": 213.0
-      },
-      "forecast_residual": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 61,
-        "event_precision": 0.16393442622950818,
-        "event_recall": 1.0,
-        "event_f1": 0.28169014084507044,
-        "false_alarms_per_hour": 0.10744759296323607,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "autoencoder": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 128,
-        "event_precision": 0.015625,
-        "event_recall": 1.0,
-        "event_f1": 0.03076923076923077,
-        "false_alarms_per_hour": 0.26545875908564204,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      }
+      "mean_delay_min": 6.252918287937743
     },
-    "machine-1-2": {
-      "robust_z": {
-        "events": 10,
-        "detected": 8,
-        "alarms": 75,
-        "event_precision": 0.22666666666666666,
-        "event_recall": 0.8,
-        "event_f1": 0.3532467532467533,
-        "false_alarms_per_hour": 0.14687262598126108,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.75
-      },
-      "seasonal_robust_z": {
-        "events": 10,
-        "detected": 8,
-        "alarms": 74,
-        "event_precision": 0.21621621621621623,
-        "event_recall": 0.8,
-        "event_f1": 0.3404255319148936,
-        "false_alarms_per_hour": 0.14687262598126108,
-        "median_delay_min": 1.5,
-        "mean_delay_min": 5.25
-      },
-      "isolation_forest": {
-        "events": 10,
-        "detected": 7,
-        "alarms": 81,
-        "event_precision": 0.2222222222222222,
-        "event_recall": 0.7,
-        "event_f1": 0.3373493975903614,
-        "false_alarms_per_hour": 0.15953405925550773,
-        "median_delay_min": 10.0,
-        "mean_delay_min": 7.857142857142857
-      },
-      "forecast_residual": {
-        "events": 10,
-        "detected": 9,
-        "alarms": 92,
-        "event_precision": 0.1956521739130435,
-        "event_recall": 0.9,
-        "event_f1": 0.3214285714285714,
-        "false_alarms_per_hour": 0.18738921245885035,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 4.0
-      },
-      "autoencoder": {
-        "events": 10,
-        "detected": 9,
-        "alarms": 89,
-        "event_precision": 0.1797752808988764,
-        "event_recall": 0.9,
-        "event_f1": 0.29968782518210196,
-        "false_alarms_per_hour": 0.184856925804001,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 4.333333333333333
-      }
+    "all - lags": {
+      "events": 327,
+      "detected": 244,
+      "alarms": 5499,
+      "event_precision": 0.08092380432805965,
+      "event_recall": 0.746177370030581,
+      "event_f1": 0.1460123945131721,
+      "false_alarms_per_hour": 0.4280511560938427,
+      "alarm_time_fraction": 0.1221972840970046,
+      "median_delay_min": 0.5,
+      "mean_delay_min": 10.709016393442623
     },
-    "machine-1-3": {
-      "robust_z": {
-        "events": 12,
-        "detected": 9,
-        "alarms": 24,
-        "event_precision": 0.8333333333333334,
-        "event_recall": 0.75,
-        "event_f1": 0.7894736842105262,
-        "false_alarms_per_hour": 0.01012530059486141,
-        "median_delay_min": 14.0,
-        "mean_delay_min": 20.88888888888889
-      },
-      "seasonal_robust_z": {
-        "events": 12,
-        "detected": 9,
-        "alarms": 25,
-        "event_precision": 0.72,
-        "event_recall": 0.75,
-        "event_f1": 0.7346938775510204,
-        "false_alarms_per_hour": 0.017719276041007467,
-        "median_delay_min": 3.0,
-        "mean_delay_min": 17.666666666666668
-      },
-      "isolation_forest": {
-        "events": 12,
-        "detected": 10,
-        "alarms": 43,
-        "event_precision": 0.5813953488372093,
-        "event_recall": 0.8333333333333334,
-        "event_f1": 0.684931506849315,
-        "false_alarms_per_hour": 0.04556385267687634,
-        "median_delay_min": 9.0,
-        "mean_delay_min": 18.1
-      },
-      "forecast_residual": {
-        "events": 12,
-        "detected": 12,
-        "alarms": 1,
-        "event_precision": 1.0,
-        "event_recall": 1.0,
-        "event_f1": 1.0,
-        "false_alarms_per_hour": 0.0,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "autoencoder": {
-        "events": 12,
-        "detected": 12,
-        "alarms": 1,
-        "event_precision": 1.0,
-        "event_recall": 1.0,
-        "event_f1": 1.0,
-        "false_alarms_per_hour": 0.0,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      }
-    },
-    "machine-1-4": {
-      "robust_z": {
-        "events": 12,
-        "detected": 9,
-        "alarms": 38,
-        "event_precision": 0.631578947368421,
-        "event_recall": 0.75,
-        "event_f1": 0.6857142857142857,
-        "false_alarms_per_hour": 0.035432572657864765,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 6.777777777777778
-      },
-      "seasonal_robust_z": {
-        "events": 12,
-        "detected": 9,
-        "alarms": 35,
-        "event_precision": 0.6571428571428571,
-        "event_recall": 0.75,
-        "event_f1": 0.7005076142131981,
-        "false_alarms_per_hour": 0.030370776563884084,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 7.666666666666667
-      },
-      "isolation_forest": {
-        "events": 12,
-        "detected": 6,
-        "alarms": 40,
-        "event_precision": 0.375,
-        "event_recall": 0.5,
-        "event_f1": 0.42857142857142855,
-        "false_alarms_per_hour": 0.0632724511747585,
-        "median_delay_min": 8.5,
-        "mean_delay_min": 19.0
-      },
-      "forecast_residual": {
-        "events": 12,
-        "detected": 12,
-        "alarms": 1,
-        "event_precision": 1.0,
-        "event_recall": 1.0,
-        "event_f1": 1.0,
-        "false_alarms_per_hour": 0.0,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "autoencoder": {
-        "events": 12,
-        "detected": 6,
-        "alarms": 6,
-        "event_precision": 0.8333333333333334,
-        "event_recall": 0.5,
-        "event_f1": 0.625,
-        "false_alarms_per_hour": 0.00253089804699034,
-        "median_delay_min": 13.0,
-        "mean_delay_min": 32.166666666666664
-      }
-    },
-    "machine-1-5": {
-      "robust_z": {
-        "events": 7,
-        "detected": 7,
-        "alarms": 42,
-        "event_precision": 0.16666666666666666,
-        "event_recall": 1.0,
-        "event_f1": 0.2857142857142857,
-        "false_alarms_per_hour": 0.08858516831181978,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 2.0
-      },
-      "seasonal_robust_z": {
-        "events": 7,
-        "detected": 7,
-        "alarms": 67,
-        "event_precision": 0.11940298507462686,
-        "event_recall": 1.0,
-        "event_f1": 0.21333333333333335,
-        "false_alarms_per_hour": 0.14932928372563908,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 2.142857142857143
-      },
-      "isolation_forest": {
-        "events": 7,
-        "detected": 7,
-        "alarms": 132,
-        "event_precision": 0.05303030303030303,
-        "event_recall": 1.0,
-        "event_f1": 0.10071942446043167,
-        "false_alarms_per_hour": 0.3163756011136421,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 2.5714285714285716
-      },
-      "forecast_residual": {
-        "events": 7,
-        "detected": 7,
-        "alarms": 64,
-        "event_precision": 0.125,
-        "event_recall": 1.0,
-        "event_f1": 0.2222222222222222,
-        "false_alarms_per_hour": 0.14173626929891167,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 1.4285714285714286
-      },
-      "autoencoder": {
-        "events": 7,
-        "detected": 7,
-        "alarms": 149,
-        "event_precision": 0.053691275167785234,
-        "event_recall": 1.0,
-        "event_f1": 0.10191082802547771,
-        "false_alarms_per_hour": 0.3568716780561883,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 1.7142857142857142
-      }
-    },
-    "machine-1-6": {
-      "robust_z": {
-        "events": 30,
-        "detected": 26,
-        "alarms": 151,
-        "event_precision": 0.847682119205298,
-        "event_recall": 0.8666666666666667,
-        "event_f1": 0.8570692763327324,
-        "false_alarms_per_hour": 0.0582548862341171,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.5
-      },
-      "seasonal_robust_z": {
-        "events": 30,
-        "detected": 17,
-        "alarms": 120,
-        "event_precision": 0.6166666666666667,
-        "event_recall": 0.5666666666666667,
-        "event_f1": 0.5906103286384976,
-        "false_alarms_per_hour": 0.1165097724682342,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.35294117647058826
-      },
-      "isolation_forest": {
-        "events": 30,
-        "detected": 29,
-        "alarms": 50,
-        "event_precision": 0.2,
-        "event_recall": 0.9666666666666667,
-        "event_f1": 0.33142857142857146,
-        "false_alarms_per_hour": 0.10131284562455148,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.034482758620689655
-      },
-      "forecast_residual": {
-        "events": 30,
-        "detected": 25,
-        "alarms": 86,
-        "event_precision": 0.5697674418604651,
-        "event_recall": 0.8333333333333334,
-        "event_f1": 0.6767955801104972,
-        "false_alarms_per_hour": 0.09371438220271013,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.52
-      },
-      "autoencoder": {
-        "events": 30,
-        "detected": 27,
-        "alarms": 205,
-        "event_precision": 0.1902439024390244,
-        "event_recall": 0.9,
-        "event_f1": 0.31409395973154364,
-        "false_alarms_per_hour": 0.42044830934188865,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.37037037037037035
-      }
-    },
-    "machine-1-7": {
-      "robust_z": {
-        "events": 13,
-        "detected": 13,
-        "alarms": 64,
-        "event_precision": 0.34375,
-        "event_recall": 1.0,
-        "event_f1": 0.5116279069767442,
-        "false_alarms_per_hour": 0.10634257500949487,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 6.076923076923077
-      },
-      "seasonal_robust_z": {
-        "events": 13,
-        "detected": 13,
-        "alarms": 68,
-        "event_precision": 0.38235294117647056,
-        "event_recall": 1.0,
-        "event_f1": 0.5531914893617021,
-        "false_alarms_per_hour": 0.10634257500949487,
-        "median_delay_min": 3.0,
-        "mean_delay_min": 5.538461538461538
-      },
-      "isolation_forest": {
-        "events": 13,
-        "detected": 10,
-        "alarms": 54,
-        "event_precision": 0.35185185185185186,
-        "event_recall": 0.7692307692307693,
-        "event_f1": 0.48284625158831,
-        "false_alarms_per_hour": 0.0886188125079124,
-        "median_delay_min": 4.5,
-        "mean_delay_min": 22.7
-      },
-      "forecast_residual": {
-        "events": 13,
-        "detected": 12,
-        "alarms": 42,
-        "event_precision": 0.6904761904761905,
-        "event_recall": 0.9230769230769231,
-        "event_f1": 0.790011350737798,
-        "false_alarms_per_hour": 0.03291555893151032,
-        "median_delay_min": 4.0,
-        "mean_delay_min": 39.666666666666664
-      },
-      "autoencoder": {
-        "events": 13,
-        "detected": 12,
-        "alarms": 57,
-        "event_precision": 0.45614035087719296,
-        "event_recall": 0.9230769230769231,
-        "event_f1": 0.6105675146771037,
-        "false_alarms_per_hour": 0.07849094822129384,
-        "median_delay_min": 4.0,
-        "mean_delay_min": 7.583333333333333
-      }
-    },
-    "machine-1-8": {
-      "robust_z": {
-        "events": 20,
-        "detected": 20,
-        "alarms": 358,
-        "event_precision": 0.10335195530726257,
-        "event_recall": 1.0,
-        "event_f1": 0.18734177215189873,
-        "false_alarms_per_hour": 0.8126925186716739,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.35
-      },
-      "seasonal_robust_z": {
-        "events": 20,
-        "detected": 20,
-        "alarms": 338,
-        "event_precision": 0.10355029585798817,
-        "event_recall": 1.0,
-        "event_f1": 0.18766756032171583,
-        "false_alarms_per_hour": 0.7671209755685894,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.35
-      },
-      "isolation_forest": {
-        "events": 20,
-        "detected": 20,
-        "alarms": 332,
-        "event_precision": 0.09036144578313253,
-        "event_recall": 1.0,
-        "event_f1": 0.16574585635359115,
-        "false_alarms_per_hour": 0.7645892231739736,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.75
-      },
-      "forecast_residual": {
-        "events": 20,
-        "detected": 20,
-        "alarms": 109,
-        "event_precision": 0.3211009174311927,
-        "event_recall": 1.0,
-        "event_f1": 0.4861111111111111,
-        "false_alarms_per_hour": 0.18734967720156967,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.45
-      },
-      "autoencoder": {
-        "events": 20,
-        "detected": 20,
-        "alarms": 250,
-        "event_precision": 0.104,
-        "event_recall": 1.0,
-        "event_f1": 0.18840579710144925,
-        "false_alarms_per_hour": 0.5671125363939407,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.85
-      }
-    },
-    "machine-2-1": {
-      "robust_z": {
-        "events": 13,
-        "detected": 11,
-        "alarms": 43,
-        "event_precision": 0.3023255813953488,
-        "event_recall": 0.8461538461538461,
-        "event_f1": 0.44548286604361365,
-        "false_alarms_per_hour": 0.07596859964547988,
-        "median_delay_min": 10.0,
-        "mean_delay_min": 52.0
-      },
-      "seasonal_robust_z": {
-        "events": 13,
-        "detected": 7,
-        "alarms": 50,
-        "event_precision": 0.22,
-        "event_recall": 0.5384615384615384,
-        "event_f1": 0.3123732251521298,
-        "false_alarms_per_hour": 0.09875917953912383,
-        "median_delay_min": 5.0,
-        "mean_delay_min": 6.142857142857143
-      },
-      "isolation_forest": {
-        "events": 13,
-        "detected": 12,
-        "alarms": 105,
-        "event_precision": 0.23809523809523808,
-        "event_recall": 0.9230769230769231,
-        "event_f1": 0.3785488958990536,
-        "false_alarms_per_hour": 0.20258293238794634,
-        "median_delay_min": 7.0,
-        "mean_delay_min": 13.833333333333334
-      },
-      "forecast_residual": {
-        "events": 13,
-        "detected": 11,
-        "alarms": 80,
-        "event_precision": 0.25,
-        "event_recall": 0.8461538461538461,
-        "event_f1": 0.38596491228070173,
-        "false_alarms_per_hour": 0.15193719929095975,
-        "median_delay_min": 5.0,
-        "mean_delay_min": 10.454545454545455
-      },
-      "autoencoder": {
-        "events": 13,
-        "detected": 12,
-        "alarms": 103,
-        "event_precision": 0.21359223300970873,
-        "event_recall": 0.9230769230769231,
-        "event_f1": 0.34691195795006574,
-        "false_alarms_per_hour": 0.20511521904279564,
-        "median_delay_min": 4.5,
-        "mean_delay_min": 5.583333333333333
-      }
-    },
-    "machine-2-2": {
-      "robust_z": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 71,
-        "event_precision": 0.4507042253521127,
-        "event_recall": 1.0,
-        "event_f1": 0.6213592233009708,
-        "false_alarms_per_hour": 0.09873417721518987,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 10.181818181818182
-      },
-      "seasonal_robust_z": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 64,
-        "event_precision": 0.46875,
-        "event_recall": 1.0,
-        "event_f1": 0.6382978723404256,
-        "false_alarms_per_hour": 0.08607594936708861,
-        "median_delay_min": 4.0,
-        "mean_delay_min": 18.272727272727273
-      },
-      "isolation_forest": {
-        "events": 11,
-        "detected": 9,
-        "alarms": 89,
-        "event_precision": 0.34831460674157305,
-        "event_recall": 0.8181818181818182,
-        "event_f1": 0.4886164623467601,
-        "false_alarms_per_hour": 0.1468354430379747,
-        "median_delay_min": 4.0,
-        "mean_delay_min": 10.777777777777779
-      },
-      "forecast_residual": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 71,
-        "event_precision": 0.49295774647887325,
-        "event_recall": 1.0,
-        "event_f1": 0.660377358490566,
-        "false_alarms_per_hour": 0.09113924050632911,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 10.181818181818182
-      },
-      "autoencoder": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 157,
-        "event_precision": 0.36942675159235666,
-        "event_recall": 1.0,
-        "event_f1": 0.5395348837209303,
-        "false_alarms_per_hour": 0.25063291139240507,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 4.7272727272727275
-      }
-    },
-    "machine-2-3": {
-      "robust_z": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 331,
-        "event_precision": 0.03927492447129909,
-        "event_recall": 1.0,
-        "event_f1": 0.0755813953488372,
-        "false_alarms_per_hour": 0.8054371227151843,
-        "median_delay_min": 2.5,
-        "mean_delay_min": 2.9
-      },
-      "seasonal_robust_z": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 367,
-        "event_precision": 0.035422343324250684,
-        "event_recall": 1.0,
-        "event_f1": 0.06842105263157895,
-        "false_alarms_per_hour": 0.8966186837772806,
-        "median_delay_min": 1.5,
-        "mean_delay_min": 2.9
-      },
-      "isolation_forest": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 379,
-        "event_precision": 0.026385224274406333,
-        "event_recall": 1.0,
-        "event_f1": 0.05141388174807199,
-        "false_alarms_per_hour": 0.9346110008864874,
-        "median_delay_min": 0.5,
-        "mean_delay_min": 1.4
-      },
-      "forecast_residual": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 252,
-        "event_precision": 0.031746031746031744,
-        "event_recall": 1.0,
-        "event_f1": 0.06153846153846154,
-        "false_alarms_per_hour": 0.6180083583097641,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.2
-      },
-      "autoencoder": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 230,
-        "event_precision": 0.043478260869565216,
-        "event_recall": 1.0,
-        "event_f1": 0.08333333333333333,
-        "false_alarms_per_hour": 0.5572206509350331,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.4
-      }
-    },
-    "machine-2-4": {
-      "robust_z": {
-        "events": 20,
-        "detected": 18,
-        "alarms": 60,
-        "event_precision": 0.8666666666666667,
-        "event_recall": 0.9,
-        "event_f1": 0.8830188679245283,
-        "false_alarms_per_hour": 0.020262569124910295,
-        "median_delay_min": 0.5,
-        "mean_delay_min": 2.7222222222222223
-      },
-      "seasonal_robust_z": {
-        "events": 20,
-        "detected": 19,
-        "alarms": 41,
-        "event_precision": 0.5365853658536586,
-        "event_recall": 0.95,
-        "event_f1": 0.6858080393765381,
-        "false_alarms_per_hour": 0.04812360167166195,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.526315789473684
-      },
-      "isolation_forest": {
-        "events": 20,
-        "detected": 18,
-        "alarms": 70,
-        "event_precision": 0.37142857142857144,
-        "event_recall": 0.9,
-        "event_f1": 0.5258426966292136,
-        "false_alarms_per_hour": 0.11144413018700663,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 13.055555555555555
-      },
-      "forecast_residual": {
-        "events": 20,
-        "detected": 18,
-        "alarms": 59,
-        "event_precision": 0.7457627118644068,
-        "event_recall": 0.9,
-        "event_f1": 0.815653964984552,
-        "false_alarms_per_hour": 0.03799231710920681,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.5555555555555554
-      },
-      "autoencoder": {
-        "events": 20,
-        "detected": 20,
-        "alarms": 85,
-        "event_precision": 0.43529411764705883,
-        "event_recall": 1.0,
-        "event_f1": 0.6065573770491803,
-        "false_alarms_per_hour": 0.12157541474946178,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.45
-      }
-    },
-    "machine-2-5": {
-      "robust_z": {
-        "events": 21,
-        "detected": 21,
-        "alarms": 92,
-        "event_precision": 0.5,
-        "event_recall": 1.0,
-        "event_f1": 0.6666666666666666,
-        "false_alarms_per_hour": 0.1165097724682342,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.7619047619047619
-      },
-      "seasonal_robust_z": {
-        "events": 21,
-        "detected": 21,
-        "alarms": 94,
-        "event_precision": 0.46808510638297873,
-        "event_recall": 1.0,
-        "event_f1": 0.6376811594202899,
-        "false_alarms_per_hour": 0.12664105703068934,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.6666666666666667
-      },
-      "isolation_forest": {
-        "events": 21,
-        "detected": 3,
-        "alarms": 40,
-        "event_precision": 0.125,
-        "event_recall": 0.14285714285714285,
-        "event_f1": 0.13333333333333333,
-        "false_alarms_per_hour": 0.08864873992148255,
-        "median_delay_min": 3.0,
-        "mean_delay_min": 43.0
-      },
-      "forecast_residual": {
-        "events": 21,
-        "detected": 21,
-        "alarms": 176,
-        "event_precision": 0.21022727272727273,
-        "event_recall": 1.0,
-        "event_f1": 0.3474178403755869,
-        "false_alarms_per_hour": 0.35206213854531637,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.619047619047619
-      },
-      "autoencoder": {
-        "events": 21,
-        "detected": 21,
-        "alarms": 89,
-        "event_precision": 0.2696629213483146,
-        "event_recall": 1.0,
-        "event_f1": 0.4247787610619469,
-        "false_alarms_per_hour": 0.16463337413989615,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.619047619047619
-      }
-    },
-    "machine-2-6": {
-      "robust_z": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 158,
-        "event_precision": 0.08227848101265822,
-        "event_recall": 1.0,
-        "event_f1": 0.15204678362573099,
-        "false_alarms_per_hour": 0.30268239223463106,
-        "median_delay_min": 0.5,
-        "mean_delay_min": 3.0
-      },
-      "seasonal_robust_z": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 341,
-        "event_precision": 0.03812316715542522,
-        "event_recall": 1.0,
-        "event_f1": 0.07344632768361582,
-        "false_alarms_per_hour": 0.6846884458824757,
-        "median_delay_min": 0.5,
-        "mean_delay_min": 4.375
-      },
-      "isolation_forest": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 272,
-        "event_precision": 0.04779411764705882,
-        "event_recall": 1.0,
-        "event_f1": 0.09122807017543859,
-        "false_alarms_per_hour": 0.540653376474272,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 10.5
-      },
-      "forecast_residual": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 247,
-        "event_precision": 0.048582995951417005,
-        "event_recall": 1.0,
-        "event_f1": 0.09266409266409266,
-        "false_alarms_per_hour": 0.49055422189750547,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 3.125
-      },
-      "autoencoder": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 272,
-        "event_precision": 0.029411764705882353,
-        "event_recall": 1.0,
-        "event_f1": 0.05714285714285715,
-        "false_alarms_per_hour": 0.5510907003444316,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.75
-      }
-    },
-    "machine-2-7": {
-      "robust_z": {
-        "events": 20,
-        "detected": 19,
-        "alarms": 44,
-        "event_precision": 0.5,
-        "event_recall": 0.95,
-        "event_f1": 0.6551724137931034,
-        "false_alarms_per_hour": 0.05570560432140446,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.8421052631578947
-      },
-      "seasonal_robust_z": {
-        "events": 20,
-        "detected": 18,
-        "alarms": 29,
-        "event_precision": 0.6896551724137931,
-        "event_recall": 0.9,
-        "event_f1": 0.7809110629067245,
-        "false_alarms_per_hour": 0.022788656313301823,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.8333333333333334
-      },
-      "isolation_forest": {
-        "events": 20,
-        "detected": 3,
-        "alarms": 43,
-        "event_precision": 0.06976744186046512,
-        "event_recall": 0.15,
-        "event_f1": 0.09523809523809525,
-        "false_alarms_per_hour": 0.1012829169480081,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "forecast_residual": {
-        "events": 20,
-        "detected": 19,
-        "alarms": 42,
-        "event_precision": 0.4523809523809524,
-        "event_recall": 0.95,
-        "event_f1": 0.6129032258064516,
-        "false_alarms_per_hour": 0.05823767724510466,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.2631578947368421
-      },
-      "autoencoder": {
-        "events": 20,
-        "detected": 19,
-        "alarms": 42,
-        "event_precision": 0.4523809523809524,
-        "event_recall": 0.95,
-        "event_f1": 0.6129032258064516,
-        "false_alarms_per_hour": 0.05823767724510466,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.631578947368421
-      }
-    },
-    "machine-2-8": {
-      "robust_z": {
-        "events": 1,
-        "detected": 1,
-        "alarms": 87,
-        "event_precision": 0.011494252873563218,
-        "event_recall": 1.0,
-        "event_f1": 0.022727272727272724,
-        "false_alarms_per_hour": 0.2176939627895203,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "seasonal_robust_z": {
-        "events": 1,
-        "detected": 1,
-        "alarms": 112,
-        "event_precision": 0.008928571428571428,
-        "event_recall": 1.0,
-        "event_f1": 0.017699115044247787,
-        "false_alarms_per_hour": 0.28097709150740413,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 1.0
-      },
-      "isolation_forest": {
-        "events": 1,
-        "detected": 1,
-        "alarms": 130,
-        "event_precision": 0.007692307692307693,
-        "event_recall": 1.0,
-        "event_f1": 0.015267175572519085,
-        "false_alarms_per_hour": 0.3265409441842805,
-        "median_delay_min": 5.0,
-        "mean_delay_min": 5.0
-      },
-      "forecast_residual": {
-        "events": 1,
-        "detected": 1,
-        "alarms": 105,
-        "event_precision": 0.009523809523809525,
-        "event_recall": 1.0,
-        "event_f1": 0.01886792452830189,
-        "false_alarms_per_hour": 0.26325781546639665,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "autoencoder": {
-        "events": 1,
-        "detected": 1,
-        "alarms": 149,
-        "event_precision": 0.006711409395973154,
-        "event_recall": 1.0,
-        "event_f1": 0.013333333333333332,
-        "false_alarms_per_hour": 0.3746361220098722,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      }
-    },
-    "machine-2-9": {
-      "robust_z": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 198,
-        "event_precision": 0.16666666666666666,
-        "event_recall": 1.0,
-        "event_f1": 0.2857142857142857,
-        "false_alarms_per_hour": 0.3446835178608732,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 27.2
-      },
-      "seasonal_robust_z": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 187,
-        "event_precision": 0.17647058823529413,
-        "event_recall": 1.0,
-        "event_f1": 0.3,
-        "false_alarms_per_hour": 0.3217046166701483,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 14.7
-      },
-      "isolation_forest": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 239,
-        "event_precision": 0.08368200836820083,
-        "event_recall": 1.0,
-        "event_f1": 0.15444015444015444,
-        "false_alarms_per_hour": 0.45748903279715897,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.2
-      },
-      "forecast_residual": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 176,
-        "event_precision": 0.19886363636363635,
-        "event_recall": 1.0,
-        "event_f1": 0.3317535545023697,
-        "false_alarms_per_hour": 0.2945477334447462,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 13.1
-      },
-      "autoencoder": {
-        "events": 10,
-        "detected": 10,
-        "alarms": 246,
-        "event_precision": 0.04878048780487805,
-        "event_recall": 1.0,
-        "event_f1": 0.09302325581395349,
-        "false_alarms_per_hour": 0.48882389805723836,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.9
-      }
-    },
-    "machine-3-1": {
-      "robust_z": {
-        "events": 4,
-        "detected": 3,
-        "alarms": 138,
-        "event_precision": 0.043478260869565216,
-        "event_recall": 0.75,
-        "event_f1": 0.0821917808219178,
-        "false_alarms_per_hour": 0.27595818815331014,
-        "median_delay_min": 7.0,
-        "mean_delay_min": 8.666666666666666
-      },
-      "seasonal_robust_z": {
-        "events": 4,
-        "detected": 3,
-        "alarms": 325,
-        "event_precision": 0.018461538461538463,
-        "event_recall": 0.75,
-        "event_f1": 0.03603603603603604,
-        "false_alarms_per_hour": 0.6668989547038328,
-        "median_delay_min": 5.0,
-        "mean_delay_min": 7.666666666666667
-      },
-      "isolation_forest": {
-        "events": 4,
-        "detected": 4,
-        "alarms": 601,
-        "event_precision": 0.014975041597337771,
-        "event_recall": 1.0,
-        "event_f1": 0.029508196721311476,
-        "false_alarms_per_hour": 1.2376306620209059,
-        "median_delay_min": 1.5,
-        "mean_delay_min": 2.5
-      },
-      "forecast_residual": {
-        "events": 4,
-        "detected": 4,
-        "alarms": 177,
-        "event_precision": 0.05649717514124294,
-        "event_recall": 1.0,
-        "event_f1": 0.10695187165775402,
-        "false_alarms_per_hour": 0.3491289198606272,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 6.75
-      },
-      "autoencoder": {
-        "events": 4,
-        "detected": 4,
-        "alarms": 371,
-        "event_precision": 0.013477088948787063,
-        "event_recall": 1.0,
-        "event_f1": 0.026595744680851068,
-        "false_alarms_per_hour": 0.7651567944250871,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 5.25
-      }
-    },
-    "machine-3-2": {
-      "robust_z": {
-        "events": 10,
-        "detected": 9,
-        "alarms": 23,
-        "event_precision": 0.5217391304347826,
-        "event_recall": 0.9,
-        "event_f1": 0.6605504587155964,
-        "false_alarms_per_hour": 0.027844576635868878,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 53.333333333333336
-      },
-      "seasonal_robust_z": {
-        "events": 10,
-        "detected": 9,
-        "alarms": 223,
-        "event_precision": 0.08968609865470852,
-        "event_recall": 0.9,
-        "event_f1": 0.16311735387403714,
-        "false_alarms_per_hour": 0.5138590051892166,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 49.0
-      },
-      "isolation_forest": {
-        "events": 10,
-        "detected": 7,
-        "alarms": 104,
-        "event_precision": 0.125,
-        "event_recall": 0.7,
-        "event_f1": 0.21212121212121213,
-        "false_alarms_per_hour": 0.23035058853309706,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 9.0
-      },
-      "forecast_residual": {
-        "events": 10,
-        "detected": 9,
-        "alarms": 31,
-        "event_precision": 0.3870967741935484,
-        "event_recall": 0.9,
-        "event_f1": 0.5413533834586466,
-        "false_alarms_per_hour": 0.048095177825591695,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 52.888888888888886
-      },
-      "autoencoder": {
-        "events": 10,
-        "detected": 8,
-        "alarms": 50,
-        "event_precision": 0.4,
-        "event_recall": 0.8,
-        "event_f1": 0.5333333333333333,
-        "false_alarms_per_hour": 0.07593975446146058,
-        "median_delay_min": 0.5,
-        "mean_delay_min": 7.125
-      }
-    },
-    "machine-3-3": {
-      "robust_z": {
-        "events": 26,
-        "detected": 22,
-        "alarms": 114,
-        "event_precision": 0.20175438596491227,
-        "event_recall": 0.8461538461538461,
-        "event_f1": 0.32582099162910494,
-        "false_alarms_per_hour": 0.23035058853309706,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.6363636363636362
-      },
-      "seasonal_robust_z": {
-        "events": 26,
-        "detected": 8,
-        "alarms": 114,
-        "event_precision": 0.07017543859649122,
-        "event_recall": 0.3076923076923077,
-        "event_f1": 0.11428571428571428,
-        "false_alarms_per_hour": 0.26832046576382734,
-        "median_delay_min": 1.5,
-        "mean_delay_min": 12.5
-      },
-      "isolation_forest": {
-        "events": 26,
-        "detected": 6,
-        "alarms": 50,
-        "event_precision": 0.36,
-        "event_recall": 0.23076923076923078,
-        "event_f1": 0.28125,
-        "false_alarms_per_hour": 0.08100240475889128,
-        "median_delay_min": 4.0,
-        "mean_delay_min": 8.833333333333334
-      },
-      "forecast_residual": {
-        "events": 26,
-        "detected": 25,
-        "alarms": 103,
-        "event_precision": 0.24271844660194175,
-        "event_recall": 0.9615384615384616,
-        "event_f1": 0.3875968992248062,
-        "false_alarms_per_hour": 0.1974433615997975,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 5.64
-      },
-      "autoencoder": {
-        "events": 26,
-        "detected": 24,
-        "alarms": 106,
-        "event_precision": 0.36792452830188677,
-        "event_recall": 0.9230769230769231,
-        "event_f1": 0.5261382799325464,
-        "false_alarms_per_hour": 0.1695987849639286,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.7916666666666665
-      }
-    },
-    "machine-3-4": {
-      "robust_z": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 11,
-        "event_precision": 0.09090909090909091,
-        "event_recall": 1.0,
-        "event_f1": 0.16666666666666669,
-        "false_alarms_per_hour": 0.025330349981002236,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.0
-      },
-      "seasonal_robust_z": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 19,
-        "event_precision": 0.05263157894736842,
-        "event_recall": 1.0,
-        "event_f1": 0.1,
-        "false_alarms_per_hour": 0.045594629965804025,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.0
-      },
-      "isolation_forest": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 130,
-        "event_precision": 0.13076923076923078,
-        "event_recall": 1.0,
-        "event_f1": 0.23129251700680273,
-        "false_alarms_per_hour": 0.2862329547853253,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.25
-      },
-      "forecast_residual": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 10,
-        "event_precision": 0.1,
-        "event_recall": 1.0,
-        "event_f1": 0.18181818181818182,
-        "false_alarms_per_hour": 0.022797314982902012,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.0
-      },
-      "autoencoder": {
-        "events": 8,
-        "detected": 8,
-        "alarms": 8,
-        "event_precision": 0.125,
-        "event_recall": 1.0,
-        "event_f1": 0.2222222222222222,
-        "false_alarms_per_hour": 0.017731244986701564,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.0
-      }
-    },
-    "machine-3-5": {
-      "robust_z": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 604,
-        "event_precision": 0.024834437086092714,
-        "event_recall": 1.0,
-        "event_f1": 0.048465266558966075,
-        "false_alarms_per_hour": 1.4917057110295049,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.727272727272727
-      },
-      "seasonal_robust_z": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 572,
-        "event_precision": 0.03146853146853147,
-        "event_recall": 1.0,
-        "event_f1": 0.06101694915254238,
-        "false_alarms_per_hour": 1.4030644548562745,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 7.363636363636363
-      },
-      "isolation_forest": {
-        "events": 11,
-        "detected": 7,
-        "alarms": 311,
-        "event_precision": 0.028938906752411574,
-        "event_recall": 0.6363636363636364,
-        "event_f1": 0.055360281195079075,
-        "false_alarms_per_hour": 0.764847410409016,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 9.428571428571429
-      },
-      "forecast_residual": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 356,
-        "event_precision": 0.028089887640449437,
-        "event_recall": 1.0,
-        "event_f1": 0.0546448087431694,
-        "false_alarms_per_hour": 0.8762821324553628,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.4545454545454546
-      },
-      "autoencoder": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 197,
-        "event_precision": 0.04568527918781726,
-        "event_recall": 1.0,
-        "event_f1": 0.08737864077669902,
-        "false_alarms_per_hour": 0.47613017601620866,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.5454545454545454
-      }
-    },
-    "machine-3-6": {
-      "robust_z": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 138,
-        "event_precision": 0.30434782608695654,
-        "event_recall": 1.0,
-        "event_f1": 0.4666666666666667,
-        "false_alarms_per_hour": 0.2005152126992968,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 3.1818181818181817
-      },
-      "seasonal_robust_z": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 217,
-        "event_precision": 0.07834101382488479,
-        "event_recall": 1.0,
-        "event_f1": 0.14529914529914528,
-        "false_alarms_per_hour": 0.41774002645686836,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.09090909090909091
-      },
-      "isolation_forest": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 242,
-        "event_precision": 0.12396694214876033,
-        "event_recall": 1.0,
-        "event_f1": 0.22058823529411764,
-        "false_alarms_per_hour": 0.44280442804428044,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 3.1818181818181817
-      },
-      "forecast_residual": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 279,
-        "event_precision": 0.15053763440860216,
-        "event_recall": 1.0,
-        "event_f1": 0.2616822429906542,
-        "false_alarms_per_hour": 0.495021931351389,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 3.090909090909091
-      },
-      "autoencoder": {
-        "events": 11,
-        "detected": 11,
-        "alarms": 153,
-        "event_precision": 0.0915032679738562,
-        "event_recall": 1.0,
-        "event_f1": 0.16766467065868265,
-        "false_alarms_per_hour": 0.2903293183875235,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.5454545454545454
-      }
-    },
-    "machine-3-7": {
-      "robust_z": {
-        "events": 5,
-        "detected": 5,
-        "alarms": 78,
-        "event_precision": 0.08974358974358974,
-        "event_recall": 1.0,
-        "event_f1": 0.1647058823529412,
-        "false_alarms_per_hour": 0.14840620101027696,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 3.8
-      },
-      "seasonal_robust_z": {
-        "events": 5,
-        "detected": 5,
-        "alarms": 84,
-        "event_precision": 0.08333333333333333,
-        "event_recall": 1.0,
-        "event_f1": 0.15384615384615385,
-        "false_alarms_per_hour": 0.16094757010973698,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 9.2
-      },
-      "isolation_forest": {
-        "events": 5,
-        "detected": 5,
-        "alarms": 128,
-        "event_precision": 0.0859375,
-        "event_recall": 1.0,
-        "event_f1": 0.15827338129496402,
-        "false_alarms_per_hour": 0.24455669743947048,
-        "median_delay_min": 4.0,
-        "mean_delay_min": 10.2
-      },
-      "forecast_residual": {
-        "events": 5,
-        "detected": 5,
-        "alarms": 77,
-        "event_precision": 0.09090909090909091,
-        "event_recall": 1.0,
-        "event_f1": 0.16666666666666669,
-        "false_alarms_per_hour": 0.14631597282703362,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 4.0
-      },
-      "autoencoder": {
-        "events": 5,
-        "detected": 5,
-        "alarms": 142,
-        "event_precision": 0.04225352112676056,
-        "event_recall": 1.0,
-        "event_f1": 0.08108108108108109,
-        "false_alarms_per_hour": 0.2842710329210939,
-        "median_delay_min": 3.0,
-        "mean_delay_min": 9.4
-      }
-    },
-    "machine-3-8": {
-      "robust_z": {
-        "events": 6,
-        "detected": 6,
-        "alarms": 231,
-        "event_precision": 0.11255411255411256,
-        "event_recall": 1.0,
-        "event_f1": 0.20233463035019456,
-        "false_alarms_per_hour": 0.42851170568561875,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.3333333333333333
-      },
-      "seasonal_robust_z": {
-        "events": 6,
-        "detected": 6,
-        "alarms": 314,
-        "event_precision": 0.07006369426751592,
-        "event_recall": 1.0,
-        "event_f1": 0.13095238095238096,
-        "false_alarms_per_hour": 0.6103678929765887,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.3333333333333333
-      },
-      "isolation_forest": {
-        "events": 6,
-        "detected": 6,
-        "alarms": 259,
-        "event_precision": 0.05019305019305019,
-        "event_recall": 1.0,
-        "event_f1": 0.09558823529411765,
-        "false_alarms_per_hour": 0.5142140468227425,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 1.8333333333333333
-      },
-      "forecast_residual": {
-        "events": 6,
-        "detected": 6,
-        "alarms": 172,
-        "event_precision": 0.11046511627906977,
-        "event_recall": 1.0,
-        "event_f1": 0.19895287958115185,
-        "false_alarms_per_hour": 0.3198160535117057,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.3333333333333333
-      },
-      "autoencoder": {
-        "events": 6,
-        "detected": 6,
-        "alarms": 246,
-        "event_precision": 0.06504065040650407,
-        "event_recall": 1.0,
-        "event_f1": 0.1221374045801527,
-        "false_alarms_per_hour": 0.4807692307692308,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.3333333333333333
-      }
-    },
-    "machine-3-9": {
-      "robust_z": {
-        "events": 4,
-        "detected": 3,
-        "alarms": 303,
-        "event_precision": 0.0165016501650165,
-        "event_recall": 0.75,
-        "event_f1": 0.03229278794402583,
-        "false_alarms_per_hour": 0.6227144499007418,
-        "median_delay_min": 4.0,
-        "mean_delay_min": 9.333333333333334
-      },
-      "seasonal_robust_z": {
-        "events": 4,
-        "detected": 3,
-        "alarms": 762,
-        "event_precision": 0.006561679790026247,
-        "event_recall": 0.75,
-        "event_f1": 0.013009540329575022,
-        "false_alarms_per_hour": 1.581861874412287,
-        "median_delay_min": 3.0,
-        "mean_delay_min": 8.666666666666666
-      },
-      "isolation_forest": {
-        "events": 4,
-        "detected": 4,
-        "alarms": 851,
-        "event_precision": 0.012925969447708578,
-        "event_recall": 1.0,
-        "event_f1": 0.025522041763341066,
-        "false_alarms_per_hour": 1.755302476230279,
-        "median_delay_min": 1.0,
-        "mean_delay_min": 6.25
-      },
-      "forecast_residual": {
-        "events": 4,
-        "detected": 4,
-        "alarms": 416,
-        "event_precision": 0.014423076923076924,
-        "event_recall": 1.0,
-        "event_f1": 0.028436018957345974,
-        "false_alarms_per_hour": 0.856754780064779,
-        "median_delay_min": 2.5,
-        "mean_delay_min": 7.25
-      },
-      "autoencoder": {
-        "events": 4,
-        "detected": 4,
-        "alarms": 355,
-        "event_precision": 0.011267605633802818,
-        "event_recall": 1.0,
-        "event_f1": 0.022284122562674095,
-        "false_alarms_per_hour": 0.7334656775676522,
-        "median_delay_min": 2.0,
-        "mean_delay_min": 9.25
-      }
-    },
-    "machine-3-10": {
-      "robust_z": {
-        "events": 13,
-        "detected": 13,
-        "alarms": 161,
-        "event_precision": 0.08074534161490683,
-        "event_recall": 1.0,
-        "event_f1": 0.14942528735632182,
-        "false_alarms_per_hour": 0.3747942430253661,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.3076923076923075
-      },
-      "seasonal_robust_z": {
-        "events": 13,
-        "detected": 13,
-        "alarms": 42,
-        "event_precision": 0.30952380952380953,
-        "event_recall": 1.0,
-        "event_f1": 0.4727272727272727,
-        "false_alarms_per_hour": 0.07343941248470012,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.076923076923077
-      },
-      "isolation_forest": {
-        "events": 13,
-        "detected": 10,
-        "alarms": 167,
-        "event_precision": 0.05389221556886228,
-        "event_recall": 0.7692307692307693,
-        "event_f1": 0.10072747621712368,
-        "false_alarms_per_hour": 0.4001181783649179,
-        "median_delay_min": 0.5,
-        "mean_delay_min": 8.7
-      },
-      "forecast_residual": {
-        "events": 13,
-        "detected": 6,
-        "alarms": 150,
-        "event_precision": 0.06666666666666667,
-        "event_recall": 0.46153846153846156,
-        "event_f1": 0.11650485436893204,
-        "false_alarms_per_hour": 0.35453509475372474,
-        "median_delay_min": 1.5,
-        "mean_delay_min": 10.5
-      },
-      "autoencoder": {
-        "events": 13,
-        "detected": 13,
-        "alarms": 93,
-        "event_precision": 0.13978494623655913,
-        "event_recall": 1.0,
-        "event_f1": 0.24528301886792453,
-        "false_alarms_per_hour": 0.20259148271641414,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 2.3076923076923075
-      }
-    },
-    "machine-3-11": {
-      "robust_z": {
-        "events": 3,
-        "detected": 3,
-        "alarms": 54,
-        "event_precision": 0.018518518518518517,
-        "event_recall": 1.0,
-        "event_f1": 0.03636363636363636,
-        "false_alarms_per_hour": 0.11081683858377475,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 3.3333333333333335
-      },
-      "seasonal_robust_z": {
-        "events": 3,
-        "detected": 3,
-        "alarms": 312,
-        "event_precision": 0.003205128205128205,
-        "event_recall": 1.0,
-        "event_f1": 0.006389776357827476,
-        "false_alarms_per_hour": 0.6502648452746027,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 3.3333333333333335
-      },
-      "isolation_forest": {
-        "events": 3,
-        "detected": 2,
-        "alarms": 187,
-        "event_precision": 0.0213903743315508,
-        "event_recall": 0.6666666666666666,
-        "event_f1": 0.04145077720207254,
-        "false_alarms_per_hour": 0.3826317256760524,
-        "median_delay_min": 29.5,
-        "mean_delay_min": 29.5
-      },
-      "forecast_residual": {
-        "events": 3,
-        "detected": 3,
-        "alarms": 229,
-        "event_precision": 0.004366812227074236,
-        "event_recall": 1.0,
-        "event_f1": 0.008695652173913044,
-        "false_alarms_per_hour": 0.4767214942849178,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      },
-      "autoencoder": {
-        "events": 3,
-        "detected": 3,
-        "alarms": 211,
-        "event_precision": 0.004739336492890996,
-        "event_recall": 1.0,
-        "event_f1": 0.009433962264150945,
-        "false_alarms_per_hour": 0.4390855868413716,
-        "median_delay_min": 0.0,
-        "mean_delay_min": 0.0
-      }
+    "all - time of day": {
+      "events": 327,
+      "detected": 246,
+      "alarms": 4511,
+      "event_precision": 0.10285967634670805,
+      "event_recall": 0.7522935779816514,
+      "event_f1": 0.18097498561161346,
+      "false_alarms_per_hour": 0.3427627678495808,
+      "alarm_time_fraction": 0.18624544761582112,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 7.719512195121951
     }
   }
 }

@@ -47,6 +47,8 @@ class EventCounts:
     n_true_alarms: int = 0
     n_false_alarms: int = 0
     hours: float = 0.0
+    n_alarm_steps: int = 0
+    n_steps: int = 0
     delays: list[float] = field(default_factory=list)  # in steps
 
     def __iadd__(self, o: "EventCounts") -> "EventCounts":
@@ -56,6 +58,8 @@ class EventCounts:
         self.n_true_alarms += o.n_true_alarms
         self.n_false_alarms += o.n_false_alarms
         self.hours += o.hours
+        self.n_alarm_steps += o.n_alarm_steps
+        self.n_steps += o.n_steps
         self.delays += o.delays
         return self
 
@@ -73,6 +77,8 @@ def event_counts(
         n_events=len(truth),
         n_alarms=len(alarm_events),
         hours=len(labels) * step_seconds / 3600.0,
+        n_alarm_steps=int(alarms.sum()),
+        n_steps=len(alarms),
     )
     for ts, te in truth:
         hit = np.flatnonzero(alarms[ts : te + 1])
@@ -85,6 +91,17 @@ def event_counts(
         else:
             c.n_false_alarms += 1
     return c
+
+
+def event_records(alarms: np.ndarray, labels: np.ndarray) -> list[dict]:
+    """One record per labeled event: span, whether detected, delay in steps."""
+    alarms = np.asarray(alarms, dtype=bool)
+    out = []
+    for ts, te in runs(np.asarray(labels).astype(bool)):
+        hit = np.flatnonzero(alarms[ts : te + 1])
+        out.append({"start": ts, "end": te, "length": te - ts + 1,
+                    "detected": bool(hit.size), "delay_steps": float(hit[0]) if hit.size else None})
+    return out
 
 
 def summarize(c: EventCounts, step_seconds: int) -> dict[str, float | int | None]:
@@ -100,6 +117,7 @@ def summarize(c: EventCounts, step_seconds: int) -> dict[str, float | int | None
         "event_recall": r,
         "event_f1": f1,
         "false_alarms_per_hour": c.n_false_alarms / c.hours if c.hours else None,
+        "alarm_time_fraction": c.n_alarm_steps / c.n_steps if c.n_steps else None,
         "median_delay_min": float(np.median(delay_min)) if delay_min else None,
         "mean_delay_min": float(np.mean(delay_min)) if delay_min else None,
     }
