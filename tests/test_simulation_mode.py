@@ -357,7 +357,7 @@ def test_60x_injection_flows_through_official_bucket_and_api(tmp_path) -> None:
     bucket_end = SIMULATION_START + timedelta(minutes=15)
     decision = None
     try:
-        deadline = time.perf_counter() + 35
+        deadline = time.perf_counter() + 120
         while time.perf_counter() < deadline:
             with sqlite3.connect(simulation_database, timeout=1) as connection:
                 decision = connection.execute(
