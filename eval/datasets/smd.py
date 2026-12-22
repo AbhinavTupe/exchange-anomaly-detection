@@ -41,6 +41,11 @@ def parse_interpretation(text: str) -> list[int]:
     return [len(line.split(":")[1].split(",")) for line in text.splitlines() if ":" in line]
 
 
+def parse_interpretation_dims(text: str) -> list[list[int]]:
+    """Channel indices (0-based) per event, in file order."""
+    return [[int(c) - 1 for c in line.split(":")[1].split(",")] for line in text.splitlines() if ":" in line]
+
+
 def load_machine(machine: str, cache: Path | str = DEFAULT_CACHE) -> Series:
     cache = Path(cache)
     train = np.loadtxt(_fetch("train", machine, cache), delimiter=",", dtype=np.float32)
@@ -48,7 +53,9 @@ def load_machine(machine: str, cache: Path | str = DEFAULT_CACHE) -> Series:
     labels = np.loadtxt(_fetch("test_label", machine, cache), dtype=np.int8)
     if len(test) != len(labels):
         raise ValueError(f"{machine}: test/label length mismatch")
-    dims = parse_interpretation(_fetch("interpretation_label", machine, cache).read_text())
+    itext = _fetch("interpretation_label", machine, cache).read_text()
+    dims = parse_interpretation(itext)
+    channels = parse_interpretation_dims(itext)
     if len(dims) != len(runs(labels.astype(bool))):
-        dims = None  # cannot pair events with their channel lists
-    return Series(machine, train, test, labels, STEP_SECONDS, PERIOD, dims)
+        dims = channels = None  # cannot pair events with their channel lists
+    return Series(machine, train, test, labels, STEP_SECONDS, PERIOD, dims, channels)

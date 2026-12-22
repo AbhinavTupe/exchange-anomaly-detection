@@ -20,6 +20,7 @@ class Series:
     step_seconds: int
     period: int  # samples per day, for time-of-day features
     event_dims: list[int] | None = field(default=None)  # channels affected per labeled event, if known
+    event_channels: list[list[int]] | None = field(default=None)  # which channels, per labeled event
 
 
 def _ssl_context() -> ssl.SSLContext:

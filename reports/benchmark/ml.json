@@ -1,0 +1,415 @@
+{
+  "fusion": {
+    "SMD (28 machines)/robust_z": {
+      "events": 327,
+      "detected": 303,
+      "alarms": 3747,
+      "event_precision": 0.17080330931411797,
+      "event_recall": 0.926605504587156,
+      "event_f1": 0.2884381546919169,
+      "false_alarms_per_hour": 0.2631489794189888,
+      "alarm_time_fraction": 0.1314799130459332,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 7.396039603960396,
+      "f1_ci": [
+        0.18618197097333913,
+        0.4350993699039954
+      ]
+    },
+    "SMD (28 machines)/seasonal_robust_z": {
+      "events": 327,
+      "detected": 276,
+      "alarms": 5078,
+      "event_precision": 0.10043324143363529,
+      "event_recall": 0.8440366972477065,
+      "event_f1": 0.17950670089485546,
+      "false_alarms_per_hour": 0.38688913356483445,
+      "alarm_time_fraction": 0.1698159284040541,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 6.192028985507246,
+      "f1_ci": [
+        0.11670313817981409,
+        0.2823878213486507
+      ]
+    },
+    "SMD (28 machines)/isolation_forest": {
+      "events": 327,
+      "detected": 238,
+      "alarms": 5210,
+      "event_precision": 0.07888675623800384,
+      "event_recall": 0.72782874617737,
+      "event_f1": 0.14234522259903945,
+      "false_alarms_per_hour": 0.40645379859405445,
+      "alarm_time_fraction": 0.12757403800005646,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 12.126050420168067,
+      "f1_ci": [
+        0.09825000257960748,
+        0.2094470764019745
+      ]
+    },
+    "SMD (28 machines)/forecast_residual": {
+      "events": 327,
+      "detected": 306,
+      "alarms": 3664,
+      "event_precision": 0.13782751091703058,
+      "event_recall": 0.9357798165137615,
+      "event_f1": 0.2402669944236228,
+      "false_alarms_per_hour": 0.26755314643855344,
+      "alarm_time_fraction": 0.2667259535303916,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 6.0816993464052285,
+      "f1_ci": [
+        0.1643585567812985,
+        0.33827304155768484
+      ]
+    },
+    "SMD (28 machines)/autoencoder": {
+      "events": 327,
+      "detected": 310,
+      "alarms": 4190,
+      "event_precision": 0.1054892601431981,
+      "event_recall": 0.9480122324159022,
+      "event_f1": 0.189852809342166,
+      "false_alarms_per_hour": 0.317438807487084,
+      "alarm_time_fraction": 0.2867042150136924,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 2.9161290322580644,
+      "f1_ci": [
+        0.1255527204895736,
+        0.2707130769545977
+      ]
+    },
+    "SMD (28 machines)/fusion (logistic)": {
+      "events": 327,
+      "detected": 288,
+      "alarms": 3558,
+      "event_precision": 0.12282181000562113,
+      "event_recall": 0.8807339449541285,
+      "event_f1": 0.21558012440872457,
+      "false_alarms_per_hour": 0.26433471669348696,
+      "alarm_time_fraction": 0.2133508370740521,
+      "median_delay_min": 1.0,
+      "mean_delay_min": 3.9027777777777777,
+      "f1_ci": [
+        0.1470241136916616,
+        0.3068459180345982
+      ]
+    },
+    "SMD (28 machines)/fusion": {
+      "events": 327,
+      "detected": 288,
+      "alarms": 4184,
+      "event_precision": 0.09823135755258126,
+      "event_recall": 0.8807339449541285,
+      "event_f1": 0.17674924909790957,
+      "false_alarms_per_hour": 0.3195561954772593,
+      "alarm_time_fraction": 0.19245362920301515,
+      "median_delay_min": 1.0,
+      "mean_delay_min": 4.493055555555555,
+      "f1_ci": [
+        0.12178811538405174,
+        0.2488412937500929
+      ]
+    },
+    "NAB (17 series)/robust_z": {
+      "events": 21,
+      "detected": 19,
+      "alarms": 355,
+      "event_precision": 0.2,
+      "event_recall": 0.9047619047619048,
+      "event_f1": 0.32758620689655177,
+      "false_alarms_per_hour": 0.08382732751199116,
+      "alarm_time_fraction": 0.3503628090025827,
+      "median_delay_min": 35.0,
+      "mean_delay_min": 155.26315789473685,
+      "f1_ci": [
+        0.24476419463049345,
+        0.4264462133538585
+      ]
+    },
+    "NAB (17 series)/seasonal_robust_z": {
+      "events": 21,
+      "detected": 19,
+      "alarms": 498,
+      "event_precision": 0.1566265060240964,
+      "event_recall": 0.9047619047619048,
+      "event_f1": 0.267027027027027,
+      "false_alarms_per_hour": 0.12396999139097284,
+      "alarm_time_fraction": 0.3283482966424794,
+      "median_delay_min": 55.0,
+      "mean_delay_min": 165.26315789473685,
+      "f1_ci": [
+        0.19865789668163603,
+        0.35488980856807995
+      ]
+    },
+    "NAB (17 series)/isolation_forest": {
+      "events": 21,
+      "detected": 19,
+      "alarms": 576,
+      "event_precision": 0.1284722222222222,
+      "event_recall": 0.9047619047619048,
+      "event_f1": 0.22499599935989756,
+      "false_alarms_per_hour": 0.14817365637682944,
+      "alarm_time_fraction": 0.40607551346697823,
+      "median_delay_min": 5.0,
+      "mean_delay_min": 108.42105263157895,
+      "f1_ci": [
+        0.1802964780263197,
+        0.28462834388276276
+      ]
+    },
+    "NAB (17 series)/forecast_residual": {
+      "events": 21,
+      "detected": 19,
+      "alarms": 476,
+      "event_precision": 0.1134453781512605,
+      "event_recall": 0.9047619047619048,
+      "event_f1": 0.20161131853016312,
+      "false_alarms_per_hour": 0.12456032468331081,
+      "alarm_time_fraction": 0.444447177468946,
+      "median_delay_min": 20.0,
+      "mean_delay_min": 146.57894736842104,
+      "f1_ci": [
+        0.1228266473891527,
+        0.29962754823382654
+      ]
+    },
+    "NAB (17 series)/autoencoder": {
+      "events": 21,
+      "detected": 19,
+      "alarms": 289,
+      "event_precision": 0.1453287197231834,
+      "event_recall": 0.9047619047619048,
+      "event_f1": 0.25043150792405466,
+      "false_alarms_per_hour": 0.07290616160373879,
+      "alarm_time_fraction": 0.69430574345099,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 37.63157894736842,
+      "f1_ci": [
+        0.18483096129660287,
+        0.3784961115247786
+      ]
+    },
+    "NAB (17 series)/fusion (logistic, zero-shot)": {
+      "events": 21,
+      "detected": 20,
+      "alarms": 543,
+      "event_precision": 0.09208103130755065,
+      "event_recall": 0.9523809523809523,
+      "event_f1": 0.16792611251049538,
+      "false_alarms_per_hour": 0.1455171565613086,
+      "alarm_time_fraction": 0.48948468823023,
+      "median_delay_min": 17.5,
+      "mean_delay_min": 123.5,
+      "f1_ci": [
+        0.12432136794522115,
+        0.22071455626620523
+      ]
+    },
+    "NAB (17 series)/fusion (zero-shot from SMD)": {
+      "events": 21,
+      "detected": 20,
+      "alarms": 509,
+      "event_precision": 0.11394891944990176,
+      "event_recall": 0.9523809523809523,
+      "event_f1": 0.20354448148798035,
+      "false_alarms_per_hour": 0.1331201574222113,
+      "alarm_time_fraction": 0.5928176116098881,
+      "median_delay_min": 15.0,
+      "mean_delay_min": 74.5,
+      "f1_ci": [
+        0.14512868513379065,
+        0.2766312957067189
+      ]
+    },
+    "delta_vs_robust_z": [
+      -0.2280052139957516,
+      -0.015633017819803197
+    ],
+    "delta_vs_forecast_residual": [
+      -0.13175341243148928,
+      -0.004945640129943982
+    ],
+    "delta_vs_autoencoder": [
+      -0.05983435142637615,
+      0.030957733322763383
+    ],
+    "nab_delta_vs_robust_z": [
+      -0.23829535075664718,
+      -0.027092482598510804
+    ]
+  },
+  "rolling": {
+    "robust_z/static/SMD held-out (20 machines)": {
+      "events": 215,
+      "detected": 203,
+      "alarms": 2939,
+      "event_precision": 0.1279346716570262,
+      "event_recall": 0.9441860465116279,
+      "event_f1": 0.22533681104483386,
+      "false_alarms_per_hour": 0.2991561066519338,
+      "alarm_time_fraction": 0.14179859390015678,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 9.049261083743842,
+      "f1_ci": [
+        0.14105060162381985,
+        0.3614930826506569
+      ],
+      "window": "-"
+    },
+    "robust_z/rolling/SMD held-out (20 machines)": {
+      "events": 215,
+      "detected": 174,
+      "alarms": 1208,
+      "event_precision": 0.2673841059602649,
+      "event_recall": 0.8093023255813954,
+      "event_f1": 0.40196397472437484,
+      "false_alarms_per_hour": 0.1032981484147333,
+      "alarm_time_fraction": 0.013724452675441498,
+      "median_delay_min": 0.0,
+      "mean_delay_min": 19.350574712643677,
+      "f1_ci": [
+        0.31941048906774655,
+        0.47824919310295944
+      ],
+      "window": 4320
+    },
+    "robust_z/delta/SMD held-out (20 machines)": [
+      0.07026767648250548,
+      0.2437713827434606
+    ],
+    "robust_z/static/NAB (17 series)": {
+      "events": 21,
+      "detected": 19,
+      "alarms": 355,
+      "event_precision": 0.2,
+      "event_recall": 0.9047619047619048,
+      "event_f1": 0.32758620689655177,
+      "false_alarms_per_hour": 0.08382732751199116,
+      "alarm_time_fraction": 0.3503628090025827,
+      "median_delay_min": 35.0,
+      "mean_delay_min": 155.26315789473685,
+      "f1_ci": [
+        0.24476419463049345,
+        0.4264462133538585
+      ],
+      "window": "-"
+    },
+    "robust_z/rolling/NAB (17 series)": {
+      "events": 21,
+      "detected": 19,
+      "alarms": 901,
+      "event_precision": 0.12097669256381798,
+      "event_recall": 0.9047619047619048,
+      "event_f1": 0.2134171475680132,
+      "false_alarms_per_hour": 0.2337719837658345,
+      "alarm_time_fraction": 0.09767556266141926,
+      "median_delay_min": 60.0,
+      "mean_delay_min": 123.94736842105263,
+      "f1_ci": [
+        0.13669506440580328,
+        0.31493800934687727
+      ],
+      "window": 864
+    },
+    "robust_z/delta/NAB (17 series)": [
+      -0.20299083542928226,
+      -0.029745987466222933
+    ],
+    "fusion/static/SMD held-out (20 machines)": {
+      "events": 215,
+      "detected": 185,
+      "alarms": 3261,
+      "event_precision": 0.08524992333639987,
+      "event_recall": 0.8604651162790697,
+      "event_f1": 0.15513041904517724,
+      "false_alarms_per_hour": 0.3481789567470615,
+      "alarm_time_fraction": 0.16831956673138201,
+      "median_delay_min": 1.0,
+      "mean_delay_min": 5.443243243243243,
+      "f1_ci": [
+        0.09569733475588212,
+        0.2500615066153371
+      ],
+      "window": "-"
+    },
+    "fusion/rolling/SMD held-out (20 machines)": {
+      "events": 215,
+      "detected": 160,
+      "alarms": 1391,
+      "event_precision": 0.19338605319913732,
+      "event_recall": 0.7441860465116279,
+      "event_f1": 0.30699548850728436,
+      "false_alarms_per_hour": 0.13096104239698392,
+      "alarm_time_fraction": 0.026933387284406453,
+      "median_delay_min": 2.0,
+      "mean_delay_min": 12.38125,
+      "f1_ci": [
+        0.23280865355519978,
+        0.3911065811624844
+      ],
+      "window": 4320
+    },
+    "fusion/delta/SMD held-out (20 machines)": [
+      0.07239957675063341,
+      0.21521026379246425
+    ],
+    "fusion/static/NAB (17 series)": {
+      "events": 21,
+      "detected": 20,
+      "alarms": 509,
+      "event_precision": 0.11394891944990176,
+      "event_recall": 0.9523809523809523,
+      "event_f1": 0.20354448148798035,
+      "false_alarms_per_hour": 0.1331201574222113,
+      "alarm_time_fraction": 0.5928176116098881,
+      "median_delay_min": 15.0,
+      "mean_delay_min": 74.5,
+      "f1_ci": [
+        0.14512868513379065,
+        0.2766312957067189
+      ],
+      "window": "-"
+    },
+    "fusion/rolling/NAB (17 series)": {
+      "events": 21,
+      "detected": 19,
+      "alarms": 522,
+      "event_precision": 0.1206896551724138,
+      "event_recall": 0.9047619047619048,
+      "event_f1": 0.21297037630104085,
+      "false_alarms_per_hour": 0.13548149059156317,
+      "alarm_time_fraction": 0.11993604722666339,
+      "median_delay_min": 100.0,
+      "mean_delay_min": 196.31578947368422,
+      "f1_ci": [
+        0.15760262512314663,
+        0.2788741490423968
+      ],
+      "window": 864
+    },
+    "fusion/delta/NAB (17 series)": [
+      -0.04953985254121616,
+      0.07265463813612272
+    ]
+  },
+  "explain": {
+    "robust_z": {
+      "hit100": 0.6464742660921614,
+      "hit150": 0.8011878520750322,
+      "events": 279
+    },
+    "forecast_residual": {
+      "hit100": 0.709341837101561,
+      "hit150": 0.862186743705353,
+      "events": 279
+    },
+    "random": {
+      "hit100": 0.20303966243670307,
+      "hit150": 0.3002864623751131,
+      "events": 279
+    }
+  }
+}

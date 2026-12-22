@@ -1,32 +1,9 @@
-.env
 .venv/
 __pycache__/
 .pytest_cache/
 data/*
-
-# Local project backups
-.phase11_20_backup/
-
-# Generated evaluation reports and outputs
-reports/*.json
-!reports/phase11_18_real_data_protocol_20261203.json
-!reports/phase11_18_real_data_eval_20261203.json
-!reports/phase11_10_evaluation_selected_config.json
-!reports/phase11_2_duration_aware_evaluation.json
-!reports/phase11_2_mild_shift_fn_analysis.json
-reports/*.csv
-reports/*.png
-reports/browser_check/
-
-# Database files
-*.db
-*.sqlite
-*.sqlite3
-*.sqlite3-shm
-*.sqlite3-wal
-*.sqlite3-journal
-
-# Environment and secrets
+cache/
+models/
+*.pkl
 .env
 .env.*
-!.env.example
