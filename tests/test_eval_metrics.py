@@ -82,3 +82,24 @@ def test_autoencoder_detects_shift():
     train, test, labels = _synthetic()
     r = run_detector(Autoencoder(epochs=8), train, test, labels, 60, 0.1)
     assert r.counts.n_detected == 1
+
+
+def test_persistence_delays_alarm_and_drops_short_runs():
+    from eval.metrics import apply_persistence
+
+    m = np.zeros(30, dtype=bool)
+    m[5:7] = True      # run of 2: dropped for m=3
+    m[10:20] = True    # run of 10: alarm starts at its 3rd step
+    out = apply_persistence(m, 3)
+    assert not out[5:7].any() and not out[10:12].any() and out[12:20].all() and out.sum() == 8
+    assert (apply_persistence(m, 1) == m).all()
+
+
+def test_aggregate_top_k_between_mean_and_max():
+    from eval.detectors import aggregate
+
+    ch = np.array([[1.0, 2.0, 9.0, 4.0]])
+    assert aggregate(ch, "max", smooth=1)[0] == 9.0
+    assert aggregate(ch, "top", 2, 1)[0] == 6.5
+    assert aggregate(ch, "mean", smooth=1)[0] == 4.0
+    assert aggregate(ch, "top", 10, 1)[0] == 4.0  # k clipped to the channel count

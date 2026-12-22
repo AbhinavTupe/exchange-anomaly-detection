@@ -25,13 +25,32 @@ def _mad_scale(x: np.ndarray, med: np.ndarray, axis: int = 0) -> np.ndarray:
     )
 
 
+def aggregate(ch: np.ndarray, agg: str = "max", k: int = 3, smooth: int = 3) -> np.ndarray:
+    """Collapse (T, channels) scores to (T,): max, mean, or mean of the top-k channels; then smooth."""
+    if agg == "max":
+        s = ch.max(axis=1)
+    elif agg == "mean":
+        s = ch.mean(axis=1)
+    elif agg == "top":
+        kk = min(k, ch.shape[1])
+        s = np.partition(ch, -kk, axis=1)[:, -kk:].mean(axis=1)
+    else:
+        raise ValueError(agg)
+    return _rolling_mean(s[:, None], smooth)[:, 0]
+
+
 class Detector:
     name = "base"
+    agg, k, smooth = "max", 3, 3
+    has_channels = False
 
-    def fit(self, normal: np.ndarray, offset: int = 0) -> "Detector":
+    def channel_scores(self, x: np.ndarray, offset: int) -> np.ndarray:
         raise NotImplementedError
 
-    def score(self, x: np.ndarray, offset: int) -> np.ndarray:
+    def score(self, x, offset):
+        return aggregate(self.channel_scores(x, offset), self.agg, self.k, self.smooth)
+
+    def fit(self, normal: np.ndarray, offset: int = 0) -> "Detector":
         raise NotImplementedError
 
 
@@ -48,9 +67,10 @@ class RobustZ(Detector):
         self.scale = _mad_scale(normal, self.med)
         return self
 
-    def score(self, x, offset):
-        z = np.abs(x - self.med) / self.scale
-        return _rolling_mean(z.max(axis=1, keepdims=True), self.smooth)[:, 0]
+    has_channels = True
+
+    def channel_scores(self, x, offset):
+        return np.abs(x - self.med) / self.scale
 
 
 class SeasonalRobustZ(Detector):
@@ -79,10 +99,11 @@ class SeasonalRobustZ(Detector):
             self.scale[s] = np.maximum(_mad_scale(v, m), 0.5 * fallback_scale)
         return self
 
-    def score(self, x, offset):
+    has_channels = True
+
+    def channel_scores(self, x, offset):
         slots = (np.arange(len(x)) + offset) % self.period
-        z = np.abs(x - self.med[slots]) / self.scale[slots]
-        return _rolling_mean(z.max(axis=1, keepdims=True), self.smooth)[:, 0]
+        return np.abs(x - self.med[slots]) / self.scale[slots]
 
 
 class IForest(Detector):
@@ -165,11 +186,12 @@ class ForecastResidual(Detector):
             self.models.append(m)
         return self
 
-    def score(self, x, offset):
-        res = np.column_stack([
+    has_channels = True
+
+    def channel_scores(self, x, offset):
+        return np.column_stack([
             np.abs(x[:, c] - m.predict(self._feats(x, offset, c))) for c, m in enumerate(self.models)
         ]) / self.scale
-        return _rolling_mean(res.max(axis=1, keepdims=True), self.smooth)[:, 0]
 
 
 class Autoencoder(Detector):
@@ -214,12 +236,16 @@ class Autoencoder(Detector):
         self.net.eval()
         return self
 
-    def score(self, x, offset):
+    has_channels = True
+    agg, smooth = "mean", 1  # benchmark default: mean reconstruction error over all inputs
+
+    def channel_scores(self, x, offset):
         import torch
 
         W = torch.from_numpy(self._windows((x - self.mu) / self.sd).astype(np.float32))
         with torch.no_grad():
-            return ((self.net(W) - W) ** 2).mean(1).numpy()
+            err = ((self.net(W) - W) ** 2).numpy()
+        return err.reshape(len(x), self.w, -1).mean(axis=1)  # (T, channels)
 
 
 REGISTRY = {c.name: c for c in (RobustZ, SeasonalRobustZ, IForest, ForecastResidual, Autoencoder)}

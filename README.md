@@ -39,8 +39,11 @@ python -m eval.run_all   # writes reports/benchmark/{results.md,analysis.md,oper
 
 What the numbers say (details and all tables in [reports/benchmark/analysis.md](reports/benchmark/analysis.md)):
 
-- **The simplest detector wins on F1.** The robust z-score (per-channel median/MAD) has the best event F1 on both
-  datasets (SMD 0.288, NAB 0.328). Neither the forecast-residual model nor the autoencoder beat it.
+- **Nothing beats the simplest detector, and some are reliably worse.** The robust z-score (per-channel
+  median/MAD) has the best point estimate of event F1 on both datasets (SMD 0.288, NAB 0.328). With 95% bootstrap
+  intervals over machines it is reliably better than Isolation Forest (both datasets), the seasonal variant (SMD) and
+  forecast-residual (NAB). Against the autoencoder, and forecast-residual on SMD, the gap is within noise
+  ([paired comparison](reports/benchmark/tuning.md)).
 - **The autoencoder is the fastest.** On SMD its detection delay has a 90th percentile of 6.1 min (robust z-score:
   13.4 min) and it has the highest recall (0.948), but it pays in precision.
 - **Isolation Forest misses short and narrow events.** Recall is 57% on events of 10 minutes or less (robust
@@ -57,6 +60,23 @@ What the numbers say (details and all tables in [reports/benchmark/analysis.md](
   tightest budget (0.05/hour) for every detector. At loose budgets the alarm is on for much of the time and the
   numbers become meaningless (the autoencoder at 2/hour alarms 100% of the time); the analysis tables show a
   "time in alarm" column for exactly this reason.
+
+### Can the false-alarm rate be cut? (negative result)
+
+I tried the obvious levers: how the 38 channel scores are combined (max, top-3/top-5 mean, mean), the smoothing window,
+and requiring several consecutive exceedances before alarming (36 variants per detector). For each detector one variant
+was chosen using only SMD machine-1-* (8 machines) and then evaluated on the other 20 SMD machines and on NAB, which
+played no part in the choice, with 95% bootstrap intervals over machines.
+
+- **No variant gave a statistically reliable improvement.** Every F1-difference interval includes zero (for example
+  robust z-score: +0.030, 95% CI [-0.026, 0.133] on held-out SMD). Alarm persistence was never selected.
+- **The held-out machines are harder than the selection machines:** robust z-score F1 is 0.48 on the 8 selection
+  machines but 0.225 [0.141, 0.361] on the 20 held-out ones. The intervals are wide, so quote them, not the point values.
+- **Takeaway:** the false alarms are not an aggregation or smoothing problem. The threshold calibrated on the
+  validation slice does not carry over cleanly to the test period. Fixing that (drift-aware calibration) is the
+  next thing to try.
+
+Reproduce (about 10 minutes): `python -m eval.tune` writes `reports/benchmark/tuning.md` and `tuning.json`.
 
 ![Operating curves](reports/benchmark/operating_curves.png)
 

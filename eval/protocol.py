@@ -13,13 +13,13 @@ from dataclasses import dataclass
 import numpy as np
 
 from .detectors import Detector
-from .metrics import EventCounts, event_counts, merge_runs, runs
+from .metrics import EventCounts, apply_persistence, event_counts, merge_runs, runs
 
 MERGE_GAP = 5
 
 
 def calibrate_threshold(
-    val_scores: np.ndarray, step_seconds: int, fa_budget_per_hour: float
+    val_scores: np.ndarray, step_seconds: int, fa_budget_per_hour: float, persist: int = 1
 ) -> float:
     hours = len(val_scores) * step_seconds / 3600.0
     max_alarms = int(np.floor(fa_budget_per_hour * hours))
@@ -29,7 +29,7 @@ def calibrate_threshold(
     best = float(cands[-1])
     while lo <= hi:
         mid = (lo + hi) // 2
-        n = len(merge_runs(runs(val_scores > cands[mid]), MERGE_GAP))
+        n = len(merge_runs(runs(apply_persistence(val_scores > cands[mid], persist)), MERGE_GAP))
         if n <= max_alarms:
             best, hi = float(cands[mid]), mid - 1
         else:

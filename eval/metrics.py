@@ -29,6 +29,17 @@ def runs(mask: np.ndarray) -> list[tuple[int, int]]:
     return list(zip(starts.tolist(), ends.tolist()))
 
 
+def apply_persistence(mask: np.ndarray, m: int) -> np.ndarray:
+    """Alarm only after ``m`` consecutive exceedances; the alarm starts at the m-th step of a run."""
+    if m <= 1:
+        return np.asarray(mask, dtype=bool)
+    out = np.zeros(len(mask), dtype=bool)
+    for s, e in runs(mask):
+        if e - s + 1 >= m:
+            out[s + m - 1 : e + 1] = True
+    return out
+
+
 def merge_runs(events: list[tuple[int, int]], gap: int) -> list[tuple[int, int]]:
     merged: list[list[int]] = []
     for s, e in events:
